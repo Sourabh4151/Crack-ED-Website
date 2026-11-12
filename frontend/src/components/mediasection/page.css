@@ -660,3 +660,13 @@
         text-align: justify;
     }
 }
+
+/* Award collage is wider than the card photo. Show the full frame so edge portraits stay visible. */
+.media-mentions-section .slide-image.slide-image-contain,
+.media-section.media-mentions-section .slide-image.slide-image-contain,
+.media-mentions-section .sec11111 .slide-image.slide-image-contain,
+.media-section.media-mentions-section .sec11111 .slide-image.slide-image-contain {
+    object-fit: contain;
+    object-position: center;
+    background-color: #6d3b4c;
+}

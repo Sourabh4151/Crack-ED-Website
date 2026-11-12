@@ -15,6 +15,8 @@ import bharatPhoto from "../../assets/bharat.webp";
 import bharatLogo from "../../assets/bharat.svg";
 import livemintPhoto from "../../assets/livemint.webp";
 import mintLogo from "../../assets/mint.svg";
+import award40Photo from "../../assets/40_award.jpeg";
+import outlookLogo from "../../assets/outlook-logo.png";
 
 const Media = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -22,6 +24,16 @@ const Media = () => {
   const imageRef = useRef(null);
 
   const slides = [
+    {
+      image: award40Photo,
+      logo: outlookLogo,
+      desc: "Our Founder & CEO, Debojit Sen, has been featured in Outlook India's “40 Visionaries Below the Age of 40 Shaping the Future of Business,” a showcase of young leaders building India's next generation of enterprises.",
+      logoAlt: 'Outlook',
+      imageAlt: 'Outlook India 40 Visionaries feature',
+      logoWidth: "280px",
+      logoHeight: "48px",
+      imageFit: "contain",
+    },
     {
       image: img1,
       logo: loggo1,
@@ -155,7 +167,7 @@ const Media = () => {
                     <img
                       src={slide.image}
                       alt={slide.imageAlt || 'Media recognition'}
-                      className="slide-image"
+                      className={`slide-image${slide.imageFit === "contain" ? " slide-image-contain" : ""}`}
                       width="640"
                       height="400"
                       loading="lazy"
@@ -191,7 +203,7 @@ const Media = () => {
                   ref={imageRef}
                   src={slides[currentIndex].image}
                   alt={slides[currentIndex].imageAlt || 'Media recognition'}
-                  className="slide-image"
+                  className={`slide-image${slides[currentIndex].imageFit === "contain" ? " slide-image-contain" : ""}`}
                   width="640"
                   height="400"
                   loading="lazy"
