@@ -95,86 +95,86 @@ const Programs = () => {
 
   const programCards = [
     {
-      id: 14,
+      id: 1,
       logo: adityaSmallLogo,
       logoClass: 'program-mini-card-logo--aditya',
       title: 'ABC Finishing School Program - Certified Health Insurance Manager',
       url: 'https://adityabirlanhim.crack-ed.com/',
     },
     {
-      id: 1,
+      id: 2,
       logo: udaanCardLogo,
       title: 'Yes Bank Rise Program - Sales Officer',
       url: 'https://yesbankso.crack-ed.com/',
     },
     {
-      id: 2,
+      id: 3,
       logo: vedantuSmallLogo,
       title: 'EdTech Launchpad Program',
       url: 'https://edtechse.crack-ed.com/',
     },
     {
-      id: 3,
+      id: 4,
       logo: kotakSmallBankLogo,
       title: 'Kotak Gold Excellence Program - Gold Loan Relationship Officer',
       url: 'https://kotakmahindraro.crack-ed.com/',
     },
     {
-      id: 4,
+      id: 5,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Relationship Manager',
       url: 'https://herofinancerm.crack-ed.com/',
     },
     {
-      id: 5,
+      id: 6,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Credit and Operations Manager',
       url: 'https://herofinancecom.crack-ed.com/',
     },
     {
-      id: 6,
+      id: 7,
       logo: bandhanMiniLogo,
       title: 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
       url: 'https://bandhanbankassistantmanager.crack-ed.com/',
     },
     {
-      id: 7,
+      id: 8,
       logo: kotakSmallLogo,
       title: 'Talent Accelerator Program - Sales Executive',
       url: 'https://kotakmahindraso.crack-ed.com/',
     },
     {
-      id: 8,
+      id: 9,
       logo: udaanCardLogo,
       title: 'Banking Sales Program - Business Development Executive',
       url: 'https://bspso.crack-ed.com',
     },
     {
-      id: 9,
+      id: 10,
       logo: udaanCardLogo,
       title: 'Samriddhi Program - Field Executive',
       url: 'https://axisquessfse.crack-ed.com/',
     },
     {
-      id: 10,
+      id: 11,
       logo: mahindraFinanceSmallLogo,
       title: 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)',
       url: 'https://mahindrafinancebe.crack-ed.com/',
     },
     {
-      id: 11,
+      id: 12,
       logo: piramalCardLogo,
       title: 'Piramal ProEdge Program - Relationship Manager',
       url: 'https://piramal.crack-ed.com/portal',
     },
     {
-      id: 12,
+      id: 13,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Direct Sales Executive',
       url: 'https://avivads.crack-ed.com',
     },
     {
-      id: 13,
+      id: 14,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Agency Sales Executive',
       url: 'https://avivaas.crack-ed.com',
@@ -425,15 +425,21 @@ const Programs = () => {
         apply(count, true)
         carouselTrackRef.current = count
       }
-      const onEnd = (event) => {
-        if (event.target !== track || event.propertyName !== 'transform') return
+      const snapToStart = () => {
         if (carouselWrapTokenRef.current !== token) return
         carouselWrapTokenRef.current += 1
         apply(0, false)
         carouselTrackRef.current = 0
       }
+      const onEnd = (event) => {
+        if (event.target !== track || event.propertyName !== 'transform') return
+        snapToStart()
+      }
+      // transitionend does not fire if the track is off-screen, so snap after the slide.
+      const snapTimer = window.setTimeout(snapToStart, 320)
       track.addEventListener('transitionend', onEnd)
       return () => {
+        window.clearTimeout(snapTimer)
         track.removeEventListener('transitionend', onEnd)
       }
     }
