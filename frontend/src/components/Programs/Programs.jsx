@@ -37,6 +37,9 @@ import bandhanMiniLogo from '../../assets/animation_bandhan_logo.svg'
 import edtechLargeImage from '../../assets/Edtech_larg.png'
 import vedantuSmallLogo from '../../assets/Vedantu_small_logo.svg'
 import vedantuHomeLogo from '../../assets/vedantu-logo 1.svg'
+import adityaMainImage from '../../assets/aditya-main.jpg'
+import adityaLogo from '../../assets/aditya-logo.svg'
+import adityaSmallLogo from '../../assets/aditya-small.svg'
 import { trackMicrositeClick } from '../../utils/analytics'
 import { appendUtmToUrl } from '../../services/crmService'
 import NorthEastIcon from '../icons/NorthEastIcon'
@@ -69,6 +72,7 @@ const getProgramHomeLogo = (programLabel) => {
     case 'Housing Finance Pragati Program': return { src: heroLogo, alt: 'Hero Housing Finance' }
     case 'Bandhan Bank Aspiring Bank Champions Programme': return { src: bandhanBankLogo, alt: 'Bandhan Bank' }
     case 'EdTech Launchpad Program': return { src: vedantuHomeLogo, alt: 'Vedantu' }
+    case 'ABC Finishing School Program': return { src: adityaLogo, alt: 'ABC Finishing School' }
     case 'Postgraduate Program in Banking Management': return null
     case 'Banking Sales Program':
     case 'Banking Sales Program - Business Development Executive': return null
@@ -85,8 +89,18 @@ const Programs = () => {
   const carouselRef = useRef(null)
   const cardRefs = useRef([])
   const autoAdvanceTimeoutRef = useRef(null)
+  // Visual slot of the mini-card track. Equals programCards.length when parked on the clones.
+  const carouselTrackRef = useRef(null)
+  const carouselWrapTokenRef = useRef(0)
 
   const programCards = [
+    {
+      id: 14,
+      logo: adityaSmallLogo,
+      logoClass: 'program-mini-card-logo--aditya',
+      title: 'ABC Finishing School Program - Certified Health Insurance Manager',
+      url: 'https://adityabirlanhim.crack-ed.com/',
+    },
     {
       id: 1,
       logo: udaanCardLogo,
@@ -187,6 +201,14 @@ const Programs = () => {
     }
 
     const newProgramsMap = {
+      'ABC Finishing School Program - Certified Health Insurance Manager': {
+        programLabel: 'ABC Finishing School Program',
+        logo: adityaLogo,
+        details: 'Join as a Certified Health Insurance Manager and secure a CTC of ₹3.5 LPA + Incentives.',
+        duration: 'A dedicated 7-month program',
+        image: adityaMainImage,
+        mobileBackgroundPosition: '22% center',
+      },
       'EdTech Launchpad Program': {
         programLabel: 'EdTech Launchpad Program',
         roleTitle: 'Academic Counsellor',
@@ -330,6 +352,7 @@ const Programs = () => {
 
   // Short label for small/mini program cards (PGP only)
   const getSmallCardTitle = (card) => {
+    if (card.title === 'ABC Finishing School Program - Certified Health Insurance Manager') return 'ABC Finishing School - Health Insurance Manager'
     if (card.title === 'EdTech Launchpad Program') return 'EdTech Launchpad - Academic Counsellor'
     if (card.title === 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager') return 'Bandhan Bank Aspiring Bank Champions - Assistant Manager'
     if (card.title === 'Banking Sales Program - Business Development Executive') return 'Banking Sales - Business Development Executive'
@@ -355,23 +378,82 @@ const Programs = () => {
       .replace('Talent Accelerator Program - ', '')
       .replace('Kotak Gold Excellence Program - ', '')
       .replace('Yes Bank Rise Program - ', '')
+      .replace('ABC Finishing School Program - ', '')
       .replace('Housing Finance Pragati Program - ', '')
       .replace('Banking Sales Program - ', '')
       .replace('Samriddhi Program - ', '')
   }
 
   useEffect(() => {
-    if (!isDesktopPrograms || !carouselRef.current) return
-    const cardWidth = 180 // card width
-    const gap = 14 // gap between cards
-    const cardSpacing = cardWidth + gap
+    const track = carouselRef.current
+    if (!isDesktopPrograms || !track) {
+      carouselTrackRef.current = null
+      return undefined
+    }
 
-    // Carousel shows the NEXT two cards after the featured one (main display)
-    const carouselStartIndex = (featuredCardIndex + 1) % programCards.length
-    const translateX = -(carouselStartIndex * cardSpacing)
+    const count = programCards.length
+    if (count === 0) return undefined
 
-    carouselRef.current.style.transform = `translateX(${translateX}px)`
-    carouselRef.current.style.transition = 'transform 0.3s ease'
+    const links = track.querySelectorAll('.program-mini-card-link')
+    const cardSpacing = links.length >= 2
+      ? links[1].offsetLeft - links[0].offsetLeft
+      : 194
+    // Mini cards show the next two programs after the featured one.
+    const logicalIndex = (featuredCardIndex + 1) % count
+    const previous = carouselTrackRef.current
+
+    const apply = (index, animate) => {
+      track.style.transition = animate ? 'transform 0.3s ease' : 'none'
+      track.style.transform = `translateX(${-index * cardSpacing}px)`
+    }
+
+    if (previous == null) {
+      apply(logicalIndex, false)
+      carouselTrackRef.current = logicalIndex
+      return undefined
+    }
+
+    // Slot `count` is a clone of slot 0, so it is the same picture as the start.
+    const from = previous === count ? 0 : previous
+    const wrappingForward = from === count - 1 && logicalIndex === 0
+    const wrappingBackward = from === 0 && logicalIndex === count - 1
+
+    // Includes the Strict Mode re-run, which sees the track already parked on the clone.
+    if (wrappingForward || (previous === count && logicalIndex === 0)) {
+      const token = ++carouselWrapTokenRef.current
+      if (previous !== count) {
+        apply(count, true)
+        carouselTrackRef.current = count
+      }
+      const onEnd = (event) => {
+        if (event.target !== track || event.propertyName !== 'transform') return
+        if (carouselWrapTokenRef.current !== token) return
+        carouselWrapTokenRef.current += 1
+        apply(0, false)
+        carouselTrackRef.current = 0
+      }
+      track.addEventListener('transitionend', onEnd)
+      return () => {
+        track.removeEventListener('transitionend', onEnd)
+      }
+    }
+
+    if (wrappingBackward) {
+      carouselWrapTokenRef.current += 1
+      apply(count, false)
+      void track.offsetWidth
+      apply(count - 1, true)
+      carouselTrackRef.current = count - 1
+      return undefined
+    }
+
+    if (previous === count) {
+      apply(0, false)
+      void track.offsetWidth
+    }
+    apply(logicalIndex, true)
+    carouselTrackRef.current = logicalIndex
+    return undefined
   }, [currentCardIndex, featuredCardIndex, isDesktopPrograms, programCards.length])
 
   const resetAutoAdvance = () => {
@@ -483,8 +565,9 @@ const Programs = () => {
                               const isBandhan = logoInfo.alt === 'Bandhan Bank'
                               const isKotakBank = logoInfo.alt === 'Kotak Bank'
                               const isVedantu = logoInfo.alt === 'Vedantu'
+                              const isAditya = logoInfo.alt === 'ABC Finishing School'
                               return (
-                                <div className={`mobile-program-card-logo${isAviva ? ' mobile-program-card-logo--aviva' : ''}${isMahindra ? ' mobile-program-card-logo--mahindra' : ''}${isBandhan ? ' mobile-program-card-logo--bandhan' : ''}${isKotakBank ? ' mobile-program-card-logo--kotak-bank' : ''}${isVedantu ? ' mobile-program-card-logo--vedantu' : ''}`}>
+                                <div className={`mobile-program-card-logo${isAviva ? ' mobile-program-card-logo--aviva' : ''}${isMahindra ? ' mobile-program-card-logo--mahindra' : ''}${isBandhan ? ' mobile-program-card-logo--bandhan' : ''}${isKotakBank ? ' mobile-program-card-logo--kotak-bank' : ''}${isVedantu ? ' mobile-program-card-logo--vedantu' : ''}${isAditya ? ' mobile-program-card-logo--aditya' : ''}`}>
                                   <img src={logoInfo.src} alt={logoInfo.alt} width="160" height="28" loading="lazy" decoding="async" />
                                 </div>
                               )
@@ -577,8 +660,9 @@ const Programs = () => {
                         const isBandhan = logoInfo.alt === 'Bandhan Bank'
                         const isKotakBank = logoInfo.alt === 'Kotak Bank'
                         const isVedantu = logoInfo.alt === 'Vedantu'
+                        const isAditya = logoInfo.alt === 'ABC Finishing School'
                         return (
-                          <div className={`program-logo-above${isMahindra ? ' program-logo-above--mahindra' : ''}${isBandhan ? ' program-logo-above--bandhan' : ''}${isKotakBank ? ' program-logo-above--kotak-bank' : ''}${isVedantu ? ' program-logo-above--vedantu' : ''}`}>
+                          <div className={`program-logo-above${isMahindra ? ' program-logo-above--mahindra' : ''}${isBandhan ? ' program-logo-above--bandhan' : ''}${isKotakBank ? ' program-logo-above--kotak-bank' : ''}${isVedantu ? ' program-logo-above--vedantu' : ''}${isAditya ? ' program-logo-above--aditya' : ''}`}>
                             <img src={logoInfo.src} alt={logoInfo.alt} width="180" height="40" decoding="async" />
                           </div>
                         )
@@ -656,31 +740,31 @@ const Programs = () => {
                     >
                       <div className="program-mini-card">
                         <div className="program-mini-card-logo-wrap">
-                          <img src={card.logo} alt={card.title} className="program-mini-card-logo" width="40" height="40" loading="lazy" decoding="async" />
+                          <img src={card.logo} alt={card.title} className={`program-mini-card-logo${card.logoClass ? ` ${card.logoClass}` : ''}`} width="40" height="40" loading="lazy" decoding="async" />
                         </div>
                         <p className="program-mini-card-title">{getSmallCardTitle(card)}</p>
                       </div>
                     </a>
                   ))}
-                  {/* Duplicate first card at the end for circular wrapping */}
-                  {programCards.length > 0 && (
+                  {/* First two cards repeated so the track can step forward without rewinding */}
+                  {programCards.slice(0, 2).map((card, index) => (
                     <a
-                      key={`${programCards[0].id}-duplicate`}
-                      href={appendUtmToUrl(programCards[0].url)}
+                      key={`${card.id}-duplicate`}
+                      href={appendUtmToUrl(card.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="program-mini-card-link"
-                      ref={(el) => (cardRefs.current[programCards.length] = el)}
-                      onClick={() => trackMicrositeClick(programCards[0].title)}
+                      ref={(el) => (cardRefs.current[programCards.length + index] = el)}
+                      onClick={() => trackMicrositeClick(card.title)}
                     >
                       <div className="program-mini-card">
                         <div className="program-mini-card-logo-wrap">
-                          <img src={programCards[0].logo} alt={programCards[0].title} className="program-mini-card-logo" width="40" height="40" loading="lazy" decoding="async" />
+                          <img src={card.logo} alt={card.title} className={`program-mini-card-logo${card.logoClass ? ` ${card.logoClass}` : ''}`} width="40" height="40" loading="lazy" decoding="async" />
                         </div>
-                        <p className="program-mini-card-title">{getSmallCardTitle(programCards[0])}</p>
+                        <p className="program-mini-card-title">{getSmallCardTitle(card)}</p>
                       </div>
                     </a>
-                  )}
+                  ))}
                 </div>
               </div>
               <div className="program-cards-navigation">

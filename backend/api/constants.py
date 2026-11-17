@@ -50,6 +50,8 @@ PROGRAM_TO_CENTER = {
     'Paytm Disha Program - Field Sales Executive': 'Paytm - FSE',
     'Aviva Nirmaan Program - Agency Sales Executive': 'Aviva - AS',
     'Aviva Nirmaan Program - Direct Sales Executive': 'Aviva - DS',
+    'ABC Finishing School Program': 'Aditya Birla Capital Finishing School-ASM',
+    'ABC Finishing School Program - Certified Health Insurance Manager': 'Aditya Birla Capital Finishing School-ASM',
     'Poonawalla FinPro Career Program - Sales Executive': 'Poonawalla - SE',
     'Poonawalla FinPro Career Program - Gold Assayer': 'Poonawalla - GA',
     'Finova VyaparaMitra Program - Relationship Officer': 'Finova - RO',

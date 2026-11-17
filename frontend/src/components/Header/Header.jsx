@@ -54,6 +54,12 @@ const PROGRAM_CATEGORIES = [
     label: 'Insurance',
     items: [
       {
+        label: 'ABC Finishing School Program',
+        children: [
+          { label: 'Certified Health Insurance Manager', href: 'https://adityabirlanhim.crack-ed.com/' },
+        ],
+      },
+      {
         label: 'Aviva Nirmaan Program',
         children: [
           { label: 'Direct Sales Executive', href: 'https://avivads.crack-ed.com' },

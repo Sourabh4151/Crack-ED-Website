@@ -10,6 +10,14 @@ import './Footer.css'
 
 const PROGRAMS = [
   {
+    id: 'aditya',
+    name: 'ABC Finishing School Program',
+    link: '/programs',
+    links: [
+      { label: 'Certified Health Insurance Manager', href: 'https://adityabirlanhim.crack-ed.com/' },
+    ],
+  },
+  {
     id: 'yesbank-so',
     name: 'Yes Bank Rise Program',
     link: '/programs',
@@ -152,7 +160,7 @@ const PROGRAMS = [
 ]
 
 const Footer = () => {
-  const [openProgram, setOpenProgram] = useState('yesbank-so')
+  const [openProgram, setOpenProgram] = useState('aditya')
 
   const toggleProgram = (id) => {
     setOpenProgram((prev) => (prev === id ? null : id))

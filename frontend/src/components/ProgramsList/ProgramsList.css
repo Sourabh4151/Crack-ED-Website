@@ -224,6 +224,17 @@
   object-fit: contain;
 }
 
+.programs-list .program-card-icon:has(.program-logo-aditya) {
+  padding: 6px;
+  background: #ffffff;
+}
+
+.programs-list .program-card-icon .program-logo-aditya {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .programs-list .program-card-icon .program-logo-poonawalla {
   width: 41px;
   height: 41px;

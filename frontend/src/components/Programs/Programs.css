@@ -168,6 +168,17 @@ image.png.programs-section .program-details a,
   flex-shrink: 0;
 }
 
+.program-mini-card-logo-wrap:has(.program-mini-card-logo--aditya) {
+  padding: 6px;
+  background: #ffffff;
+}
+
+.program-mini-card-logo--aditya {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+
 .program-mini-card-title {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
@@ -407,6 +418,12 @@ image.png.programs-section .program-details a,
 .programs-section .program-logo-above--vedantu img {
   width: 131px;
   height: 44px;
+  object-fit: contain;
+}
+
+.programs-section .program-logo-above--aditya img {
+  width: 168px;
+  height: auto;
   object-fit: contain;
 }
 
@@ -1009,6 +1026,12 @@ image.png.programs-section .program-details a,
     height: 36px;
   }
 
+  .program-mini-card-logo--aditya {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+  }
+
   .program-mini-card-title {
     font-size: 12px;
     max-width: 120px;
@@ -1181,6 +1204,13 @@ image.png.programs-section .program-details a,
     object-fit: contain;
   }
 
+  .mobile-program-card-logo--aditya img {
+    height: 32px;
+    width: auto;
+    max-width: 168px;
+    object-fit: contain;
+  }
+
   /* Pull Mahindra logo closer to the program label on mobile */
   .mobile-program-card-logo.mobile-program-card-logo--mahindra {
     margin-bottom: 0;
@@ -1211,6 +1241,12 @@ image.png.programs-section .program-details a,
   .program-logo-above--mahindra img {
     width: 170px;
     max-width: 55vw;
+  }
+
+  .programs-section .program-logo-above--aditya img {
+    width: 148px;
+    max-width: 55vw;
+    height: auto;
   }
 
   /* Program label - Montserrat SemiBold 12px, line-height 27px, center, rgba(250,250,250,0.7) */

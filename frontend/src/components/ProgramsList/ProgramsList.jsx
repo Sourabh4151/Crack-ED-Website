@@ -13,6 +13,7 @@ import kotakSmallBankLogo from '../../assets/kotak_small_bank.svg'
 import heroSmallLogo from '../../assets/hero_small_logo.png'
 import rupyySmallLogo from '../../assets/rupyy_small_logo.png'
 import vedantuSmallLogo from '../../assets/Vedantu_small_logo.svg'
+import adityaSmallLogo from '../../assets/aditya-small.svg'
 import { trackMicrositeClick, markProgramsPageVisited } from '../../utils/analytics'
 import { appendUtmToUrl } from '../../services/crmService'
 import './ProgramsList.css'
@@ -191,6 +192,14 @@ const ProgramsList = () => {
     ,
     Insurance: [
       {
+        program: 'ABC Finishing School Program',
+        role: 'Certified Health Insurance Manager',
+        details: [
+          'Join as a Certified Health Insurance Manager and secure a CTC of ₹3.5 LPA + Incentives.',
+          '7-months program'
+        ]
+      },
+      {
         program: 'Aviva Nirmaan Program',
         role: 'Direct Sales Executive',
         details: [
@@ -279,6 +288,9 @@ const ProgramsList = () => {
     }
     
     if (category === 'Insurance') {
+      if (program === 'ABC Finishing School Program' && role === 'Certified Health Insurance Manager') {
+        return 'https://adityabirlanhim.crack-ed.com/'
+      }
       switch (role) {
         case 'Direct Sales Executive':
           return 'https://avivads.crack-ed.com'
@@ -333,6 +345,9 @@ const ProgramsList = () => {
       return <img src={kotakSmallLogo} alt="Kotak Prime" width="80" height="40" loading="lazy" decoding="async" className="program-logo-img program-logo-kotak" />
     }
     if (category === 'NBFC') return <img src={piramalLogo} alt="Piramal" width="80" height="40" loading="lazy" decoding="async" className="program-logo-img program-logo-piramal" />
+    if (category === 'Insurance' && program === 'ABC Finishing School Program') {
+      return <img src={adityaSmallLogo} alt="ABC Finishing School" width="65" height="65" loading="lazy" decoding="async" className="program-logo-img program-logo-aditya" />
+    }
     if (category === 'Insurance') return <img src={avivaLogoSmallCard} alt="Aviva" width="80" height="40" loading="lazy" decoding="async" className="program-logo-img program-logo-aviva" />
     if (category === 'EdTech') return <img src={vedantuSmallLogo} alt="Vedantu" width="48" height="48" loading="lazy" decoding="async" className="program-logo-img program-logo-vedantu" />
     return null
@@ -348,11 +363,13 @@ const ProgramsList = () => {
   const getAllProgramsInOrder = () => {
     const isTalentAccelerator = (item) => item.program === 'Talent Accelerator Program'
     const isYesBank = (item) => item.program === 'Yes Bank Rise Program'
+    const isAditya = (item) => item.program === 'ABC Finishing School Program'
     const otherBanking = programs.Banking.filter(
       (item) => item.program !== 'Kotak Gold Excellence Program' && !isYesBank(item)
     )
     const bandhanIndex = otherBanking.findIndex((item) => item.program === 'Bandhan Bank Aspiring Bank Champions Programme')
     return [
+      ...withCategory('Insurance', programs.Insurance.filter(isAditya)),
       ...withCategory('Banking', programs.Banking.filter(isYesBank)),
       ...withCategory('EdTech', programs.EdTech),
       ...withCategory('Banking', programs.Banking.filter((item) => item.program === 'Kotak Gold Excellence Program')),
@@ -361,7 +378,7 @@ const ProgramsList = () => {
       ...withCategory('NBFC', programs.NBFC.filter(isTalentAccelerator)),
       ...withCategory('Banking', otherBanking.slice(bandhanIndex + 1)),
       ...withCategory('NBFC', programs.NBFC.slice(5).filter((item) => !isTalentAccelerator(item))),
-      ...withCategory('Insurance', programs.Insurance),
+      ...withCategory('Insurance', programs.Insurance.filter((item) => !isAditya(item))),
       ...withCategory('Retail', programs.Retail),
     ]
   }
