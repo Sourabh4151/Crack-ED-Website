@@ -123,9 +123,8 @@ const ProgramsList = () => {
       {
         program: 'Hero Housing Finance Pragati Program',
         role: 'Collection Officer',
-        admissionClosed: true,
         details: [
-          'Join as a Collection Officer and secure a CTC of Rs 5 LPA + incentives',
+          'Join as a Collection Officer and secure a CTC of Rs 5 LPA',
           '1-month program'
         ]
       },

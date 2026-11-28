@@ -28,6 +28,7 @@ import bankingSalesDesktopImage from '../../assets/banking_sales_desktop.webp'
 import mobileSalesOfficerImage from '../../assets/mobile_sales_officer.webp'
 import quessProgramImage from '../../assets/quess.webp'
 import heroFinanceRmImage from '../../assets/hero_finance_rm.webp'
+import heroCoImage from '../../assets/hero_co.webp'
 import heroComImage from '../../assets/hero_com.webp'
 import heroLogo from '../../assets/hero_logo.svg'
 import heroSmallLogo from '../../assets/hero_small_logo.png'
@@ -103,78 +104,84 @@ const Programs = () => {
     },
     {
       id: 2,
+      logo: heroSmallLogo,
+      title: 'Housing Finance Pragati Program - Collection Officer',
+      url: 'https://herofinanceco.crack-ed.com/',
+    },
+    {
+      id: 3,
       logo: udaanCardLogo,
       title: 'Yes Bank Rise Program - Sales Officer',
       url: 'https://yesbankso.crack-ed.com/',
     },
     {
-      id: 3,
+      id: 4,
       logo: vedantuSmallLogo,
       title: 'EdTech Launchpad Program',
       url: 'https://edtechse.crack-ed.com/',
     },
     {
-      id: 4,
+      id: 5,
       logo: kotakSmallBankLogo,
       title: 'Kotak Gold Excellence Program - Gold Loan Relationship Officer',
       url: 'https://kotakmahindraro.crack-ed.com/',
     },
     {
-      id: 5,
+      id: 6,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Relationship Manager',
       url: 'https://herofinancerm.crack-ed.com/',
     },
     {
-      id: 6,
+      id: 7,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Credit and Operations Manager',
       url: 'https://herofinancecom.crack-ed.com/',
     },
     {
-      id: 7,
+      id: 8,
       logo: bandhanMiniLogo,
       title: 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
       url: 'https://bandhanbankassistantmanager.crack-ed.com/',
     },
     {
-      id: 8,
+      id: 9,
       logo: kotakSmallLogo,
       title: 'Talent Accelerator Program - Sales Executive',
       url: 'https://kotakmahindraso.crack-ed.com/',
     },
     {
-      id: 9,
+      id: 10,
       logo: udaanCardLogo,
       title: 'Banking Sales Program - Business Development Executive',
       url: 'https://bspso.crack-ed.com',
     },
     {
-      id: 10,
+      id: 11,
       logo: udaanCardLogo,
       title: 'Samriddhi Program - Field Executive',
       url: 'https://axisquessfse.crack-ed.com/',
     },
     {
-      id: 11,
+      id: 12,
       logo: mahindraFinanceSmallLogo,
       title: 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)',
       url: 'https://mahindrafinancebe.crack-ed.com/',
     },
     {
-      id: 12,
+      id: 13,
       logo: piramalCardLogo,
       title: 'Piramal ProEdge Program - Relationship Manager',
       url: 'https://piramal.crack-ed.com/portal',
     },
     {
-      id: 13,
+      id: 14,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Direct Sales Executive',
       url: 'https://avivads.crack-ed.com',
     },
     {
-      id: 14,
+      id: 15,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Agency Sales Executive',
       url: 'https://avivaas.crack-ed.com',
@@ -197,6 +204,7 @@ const Programs = () => {
       'Kotak Gold Excellence Program - Gold Loan Relationship Officer': kotakGoldImage,
       'Talent Accelerator Program - Sales Executive': kotakProgramImage,
       'Housing Finance Pragati Program - Relationship Manager': heroFinanceRmImage,
+      'Housing Finance Pragati Program - Collection Officer': heroCoImage,
       'Housing Finance Pragati Program - Credit and Operations Manager': heroComImage,
     }
 
@@ -240,6 +248,13 @@ const Programs = () => {
         duration: '1-month program',
         disclaimer: '*₹3.28 Fixed Salary for Delhi, ₹2.75 Fixed Salary for other cities + ₹ 85,000 average incentives',
         image: heroFinanceRmImage,
+      },
+      'Housing Finance Pragati Program - Collection Officer': {
+        programLabel: 'Housing Finance Pragati Program',
+        logo: heroLogo,
+        details: 'Join as a Collection Officer and secure a CTC of Rs 5 LPA',
+        duration: '1-month program',
+        image: heroCoImage,
       },
       'Housing Finance Pragati Program - Credit and Operations Manager': {
         programLabel: 'Housing Finance Pragati Program',
@@ -357,6 +372,7 @@ const Programs = () => {
     if (card.title === 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager') return 'Bandhan Bank Aspiring Bank Champions - Assistant Manager'
     if (card.title === 'Banking Sales Program - Business Development Executive') return 'Banking Sales - Business Development Executive'
     if (card.title === 'Housing Finance Pragati Program - Relationship Manager') return 'Housing Finance Pragati - Relationship Manager'
+    if (card.title === 'Housing Finance Pragati Program - Collection Officer') return 'Housing Finance Pragati - Collection Officer'
     if (card.title === 'Housing Finance Pragati Program - Credit and Operations Manager') return 'Housing Finance Pragati - Credit and Operations Manager'
     if (card.title === 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)') return 'Mahindra Finance Prarambh - Business Executive'
     if (card.title === 'Talent Accelerator Program - Sales Executive') return 'Talent Accelerator Program - Sales Executive'
