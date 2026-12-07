@@ -6,6 +6,7 @@ import linkedinIcon from '../../assets/linkedin_footer.png'
 import facebookIcon from '../../assets/facebook_footer.png'
 import youtubeIcon from '../../assets/youtube_footer.png'
 import { appendUtmToUrl } from '../../services/crmService'
+import { trackChannelPartnerClick } from '../../utils/analytics'
 import './Footer.css'
 
 const PROGRAMS = [
@@ -190,7 +191,7 @@ const Footer = () => {
                 <li><Link to="/testimonials">Testimonials</Link></li>
                 <li><Link to="/badhta-india-dekho">BID Podcast</Link></li>
                 <li>
-                  <a href={appendUtmToUrl('https://ncppartner.crack-ed.com/')} target="_blank" rel="noopener noreferrer">
+                  <a href={appendUtmToUrl('https://ncppartner.crack-ed.com/')} target="_blank" rel="noopener noreferrer" onClick={trackChannelPartnerClick}>
                     Channel Partner
                   </a>
                 </li>

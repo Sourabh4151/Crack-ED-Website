@@ -42,6 +42,19 @@ export function trackMicrositeClick(programName) {
 }
 
 /**
+ * Fire when a user clicks through to the Channel Partner site.
+ * Separate from microsite_click so partner traffic is not mixed with program clicks.
+ */
+export function trackChannelPartnerClick() {
+  if (window.gtag) {
+    window.gtag('event', 'channel_partner_click', {
+      program_name: 'Channel Partner',
+      page_type: getPageType(),
+    })
+  }
+}
+
+/**
  * Determine page_type from the current pathname.
  */
 function getPageType() {

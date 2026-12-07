@@ -253,7 +253,7 @@ const Programs = () => {
         programLabel: 'Housing Finance Pragati Program',
         logo: heroLogo,
         details: 'Join as a Collection Officer and secure a CTC of Rs 5 LPA',
-        duration: '1-month program',
+        duration: '15-days program',
         image: heroCoImage,
       },
       'Housing Finance Pragati Program - Credit and Operations Manager': {

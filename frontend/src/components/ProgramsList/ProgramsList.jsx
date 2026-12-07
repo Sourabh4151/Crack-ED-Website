@@ -125,7 +125,7 @@ const ProgramsList = () => {
         role: 'Collection Officer',
         details: [
           'Join as a Collection Officer and secure a CTC of Rs 5 LPA',
-          '1-month program'
+          '15-days program'
         ]
       },
       {

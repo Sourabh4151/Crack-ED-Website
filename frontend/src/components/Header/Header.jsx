@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import logoImage from '../../assets/crack-ed_new_logo.svg'
 import { appendUtmToUrl } from '../../services/crmService'
+import { trackChannelPartnerClick } from '../../utils/analytics'
 import './Header.css'
 
 /** Programs grouped for the header dropdown; all categories closed by default. */
@@ -471,7 +472,10 @@ setIsScrolled(prev => {
                       href={appendUtmToUrl(CHANNEL_PARTNER_URL)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={closeMobileMenu}
+                      onClick={() => {
+                        trackChannelPartnerClick()
+                        closeMobileMenu()
+                      }}
                     >
                       Channel Partner
                     </a>
