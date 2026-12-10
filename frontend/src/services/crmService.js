@@ -31,6 +31,8 @@ const PROGRAM_TO_CF_PROGRAM_MAP = {
   'Housing Finance Pragati Program - Collection Officer': 'Hero Finance - CO',
   'Hero Housing Finance Pragati Program - Credit and Operations Manager': 'Hero Finance - COM',
   'Housing Finance Pragati Program - Credit and Operations Manager': 'Hero Finance - COM',
+  'Hero Housing Finance Pragati Program - Central Credit Manager': 'Hero Finance - CCM',
+  'Housing Finance Pragati Program - Central Credit Manager': 'Hero Finance - CCM',
   'House of Founder Fellowship': 'House of Founder Fellowship',
   'House of Founders Fellowship': 'House of Founder Fellowship',
   'Rupyy AutoEdge Program - Business Manager': 'Rupyy-BM',

@@ -30,6 +30,7 @@ import quessProgramImage from '../../assets/quess.webp'
 import heroFinanceRmImage from '../../assets/hero_finance_rm.webp'
 import heroCoImage from '../../assets/hero_co.webp'
 import heroComImage from '../../assets/hero_com.webp'
+import heroCcmImage from '../../assets/hero-ccm.png'
 import heroLogo from '../../assets/hero_logo.svg'
 import heroSmallLogo from '../../assets/hero_small_logo.png'
 import yesBankSoImage from '../../assets/yesbank-so.png'
@@ -105,83 +106,89 @@ const Programs = () => {
     {
       id: 2,
       logo: heroSmallLogo,
+      title: 'Housing Finance Pragati Program - Central Credit Manager',
+      url: 'https://herofinanceccm.crack-ed.com/',
+    },
+    {
+      id: 3,
+      logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Collection Officer',
       url: 'https://herofinanceco.crack-ed.com/',
     },
     {
-      id: 3,
+      id: 4,
       logo: udaanCardLogo,
       title: 'Yes Bank Rise Program - Sales Officer',
       url: 'https://yesbankso.crack-ed.com/',
     },
     {
-      id: 4,
+      id: 5,
       logo: vedantuSmallLogo,
       title: 'EdTech Launchpad Program',
       url: 'https://edtechse.crack-ed.com/',
     },
     {
-      id: 5,
+      id: 6,
       logo: kotakSmallBankLogo,
       title: 'Kotak Gold Excellence Program - Gold Loan Relationship Officer',
       url: 'https://kotakmahindraro.crack-ed.com/',
     },
     {
-      id: 6,
+      id: 7,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Relationship Manager',
       url: 'https://herofinancerm.crack-ed.com/',
     },
     {
-      id: 7,
+      id: 8,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Credit and Operations Manager',
       url: 'https://herofinancecom.crack-ed.com/',
     },
     {
-      id: 8,
+      id: 9,
       logo: bandhanMiniLogo,
       title: 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
       url: 'https://bandhanbankassistantmanager.crack-ed.com/',
     },
     {
-      id: 9,
+      id: 10,
       logo: kotakSmallLogo,
       title: 'Talent Accelerator Program - Sales Executive',
       url: 'https://kotakmahindraso.crack-ed.com/',
     },
     {
-      id: 10,
+      id: 11,
       logo: udaanCardLogo,
       title: 'Banking Sales Program - Business Development Executive',
       url: 'https://bspso.crack-ed.com',
     },
     {
-      id: 11,
+      id: 12,
       logo: udaanCardLogo,
       title: 'Samriddhi Program - Field Executive',
       url: 'https://axisquessfse.crack-ed.com/',
     },
     {
-      id: 12,
+      id: 13,
       logo: mahindraFinanceSmallLogo,
       title: 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)',
       url: 'https://mahindrafinancebe.crack-ed.com/',
     },
     {
-      id: 13,
+      id: 14,
       logo: piramalCardLogo,
       title: 'Piramal ProEdge Program - Relationship Manager',
       url: 'https://piramal.crack-ed.com/portal',
     },
     {
-      id: 14,
+      id: 15,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Direct Sales Executive',
       url: 'https://avivads.crack-ed.com',
     },
     {
-      id: 15,
+      id: 16,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Agency Sales Executive',
       url: 'https://avivaas.crack-ed.com',
@@ -206,6 +213,7 @@ const Programs = () => {
       'Housing Finance Pragati Program - Relationship Manager': heroFinanceRmImage,
       'Housing Finance Pragati Program - Collection Officer': heroCoImage,
       'Housing Finance Pragati Program - Credit and Operations Manager': heroComImage,
+      'Housing Finance Pragati Program - Central Credit Manager': heroCcmImage,
     }
 
     const newProgramsMap = {
@@ -263,6 +271,14 @@ const Programs = () => {
         duration: '1-month program',
         image: heroComImage,
         mobileBackgroundPosition: '20% center',
+      },
+      'Housing Finance Pragati Program - Central Credit Manager': {
+        programLabel: 'Housing Finance Pragati Program',
+        logo: heroLogo,
+        details: 'Join as a Central Credit Manager and secure a CTC of ₹5 LPA + Incentives.',
+        duration: '1-month program',
+        image: heroCcmImage,
+        mobileBackgroundPosition: '22% center',
       },
       'Piramal ProEdge Program - Relationship Manager': {
         programLabel: 'Piramal ProEdge Program',
@@ -374,6 +390,7 @@ const Programs = () => {
     if (card.title === 'Housing Finance Pragati Program - Relationship Manager') return 'Housing Finance Pragati - Relationship Manager'
     if (card.title === 'Housing Finance Pragati Program - Collection Officer') return 'Housing Finance Pragati - Collection Officer'
     if (card.title === 'Housing Finance Pragati Program - Credit and Operations Manager') return 'Housing Finance Pragati - Credit and Operations Manager'
+    if (card.title === 'Housing Finance Pragati Program - Central Credit Manager') return 'Housing Finance Pragati - Central Credit Manager'
     if (card.title === 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)') return 'Mahindra Finance Prarambh - Business Executive'
     if (card.title === 'Talent Accelerator Program - Sales Executive') return 'Talent Accelerator Program - Sales Executive'
     if (card.title === 'Kotak Gold Excellence Program - Gold Loan Relationship Officer') return 'Kotak Gold Excellence - Gold Loan Relationship Officer'

@@ -47,6 +47,7 @@ const PROGRAMS = [
     name: 'Hero Housing Finance Pragati Program',
     link: '/programs',
     links: [
+      { label: 'Central Credit Manager', href: 'https://herofinanceccm.crack-ed.com/' },
       { label: 'Relationship Manager', href: 'https://herofinancerm.crack-ed.com/' },
       { label: 'Credit and Operations Manager', href: 'https://herofinancecom.crack-ed.com/' },
       { label: 'Collection Officer', href: 'https://herofinanceco.crack-ed.com/' },

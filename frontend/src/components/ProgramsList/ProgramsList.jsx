@@ -122,6 +122,14 @@ const ProgramsList = () => {
     NBFC: [
       {
         program: 'Hero Housing Finance Pragati Program',
+        role: 'Central Credit Manager',
+        details: [
+          'Join as a Central Credit Manager and secure a CTC of ₹5 LPA + Incentives.',
+          '1-month program'
+        ]
+      },
+      {
+        program: 'Hero Housing Finance Pragati Program',
         role: 'Collection Officer',
         details: [
           'Join as a Collection Officer and secure a CTC of Rs 5 LPA',
@@ -258,6 +266,9 @@ const ProgramsList = () => {
     }
 
     if (category === 'NBFC') {
+      if (program === 'Hero Housing Finance Pragati Program' && role === 'Central Credit Manager') {
+        return 'https://herofinanceccm.crack-ed.com/'
+      }
       if (program === 'Hero Housing Finance Pragati Program' && role === 'Relationship Manager') {
         return 'https://herofinancerm.crack-ed.com/'
       }
@@ -363,20 +374,24 @@ const ProgramsList = () => {
     const isTalentAccelerator = (item) => item.program === 'Talent Accelerator Program'
     const isYesBank = (item) => item.program === 'Yes Bank Rise Program'
     const isAditya = (item) => item.program === 'ABC Finishing School Program'
+    const isHeroCcm = (item) =>
+      item.program === 'Hero Housing Finance Pragati Program' && item.role === 'Central Credit Manager'
+    const nbfcWithoutCcm = programs.NBFC.filter((item) => !isHeroCcm(item))
     const otherBanking = programs.Banking.filter(
       (item) => item.program !== 'Kotak Gold Excellence Program' && !isYesBank(item)
     )
     const bandhanIndex = otherBanking.findIndex((item) => item.program === 'Bandhan Bank Aspiring Bank Champions Programme')
     return [
       ...withCategory('Insurance', programs.Insurance.filter(isAditya)),
+      ...withCategory('NBFC', programs.NBFC.filter(isHeroCcm)),
       ...withCategory('Banking', programs.Banking.filter(isYesBank)),
       ...withCategory('EdTech', programs.EdTech),
       ...withCategory('Banking', programs.Banking.filter((item) => item.program === 'Kotak Gold Excellence Program')),
-      ...withCategory('NBFC', programs.NBFC.slice(0, 5)),
+      ...withCategory('NBFC', nbfcWithoutCcm.slice(0, 5)),
       ...withCategory('Banking', otherBanking.slice(0, bandhanIndex + 1)),
-      ...withCategory('NBFC', programs.NBFC.filter(isTalentAccelerator)),
+      ...withCategory('NBFC', nbfcWithoutCcm.filter(isTalentAccelerator)),
       ...withCategory('Banking', otherBanking.slice(bandhanIndex + 1)),
-      ...withCategory('NBFC', programs.NBFC.slice(5).filter((item) => !isTalentAccelerator(item))),
+      ...withCategory('NBFC', nbfcWithoutCcm.slice(5).filter((item) => !isTalentAccelerator(item))),
       ...withCategory('Insurance', programs.Insurance.filter((item) => !isAditya(item))),
       ...withCategory('Retail', programs.Retail),
     ]
