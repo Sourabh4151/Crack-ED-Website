@@ -148,8 +148,8 @@ const ProgramsList = () => {
         program: 'Hero Housing Finance Pragati Program',
         role: 'Relationship Manager',
         details: [
-          'Join as a Relationship Manager - Mortgage Sales and secure a CTC of up to ₹4.13 LPA*',
-          '1-month program'
+          'Join as a Relationship Manager - Mortgage Sales and secure a CTC of up to ₹3.6 LPA*',
+          '15-days program'
         ],
         disclaimer: '*₹3.28 Fixed Salary for Delhi, ₹2.75 Fixed Salary for other cities + ₹ 85,000 average incentives'
       },
