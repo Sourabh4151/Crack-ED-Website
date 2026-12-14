@@ -13,7 +13,6 @@ export const LEAD_PROGRAMS = [
   'Kotak Gold Excellence Program - Gold Loan Relationship Officer',
   'Mahindra Finance Prarambh Program - Business Executive',
   'Piramal ProEdge Program - Relationship Manager',
-  'Samriddhi Program - Field Executive',
   'Talent Accelerator Program - Sales Executive',
   'Yes Bank Rise Program - Sales Officer',
 ]

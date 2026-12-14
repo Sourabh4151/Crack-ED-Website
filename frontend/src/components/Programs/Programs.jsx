@@ -26,7 +26,6 @@ import kotakGoldImage from '../../assets/kotak_gold.webp'
 import pgpbmDesktopImage from '../../assets/desktop.jpg'
 import bankingSalesDesktopImage from '../../assets/banking_sales_desktop.webp'
 import mobileSalesOfficerImage from '../../assets/mobile_sales_officer.webp'
-import quessProgramImage from '../../assets/quess.webp'
 import heroFinanceRmImage from '../../assets/hero_finance_rm.webp'
 import heroCoImage from '../../assets/hero_co.webp'
 import heroComImage from '../../assets/hero_com.webp'
@@ -78,7 +77,6 @@ const getProgramHomeLogo = (programLabel) => {
     case 'Postgraduate Program in Banking Management': return null
     case 'Banking Sales Program':
     case 'Banking Sales Program - Business Development Executive': return null
-    case 'Samriddhi Program': return null
     default: return null
   }
 }
@@ -165,30 +163,24 @@ const Programs = () => {
     },
     {
       id: 12,
-      logo: udaanCardLogo,
-      title: 'Samriddhi Program - Field Executive',
-      url: 'https://axisquessfse.crack-ed.com/',
-    },
-    {
-      id: 13,
       logo: mahindraFinanceSmallLogo,
       title: 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)',
       url: 'https://mahindrafinancebe.crack-ed.com/',
     },
     {
-      id: 14,
+      id: 13,
       logo: piramalCardLogo,
       title: 'Piramal ProEdge Program - Relationship Manager',
       url: 'https://piramal.crack-ed.com/portal',
     },
     {
-      id: 15,
+      id: 14,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Direct Sales Executive',
       url: 'https://avivads.crack-ed.com',
     },
     {
-      id: 16,
+      id: 15,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Agency Sales Executive',
       url: 'https://avivaas.crack-ed.com',
@@ -332,13 +324,6 @@ const Programs = () => {
         image: bankingSalesDesktopImage,
         mobileImage: mobileSalesOfficerImage,
       },
-      'Samriddhi Program - Field Executive': {
-        programLabel: 'Samriddhi Program',
-        logo: udaanCardLogo,
-        details: 'Join as a Field Executive and secure a CTC of upto Rs 2.46 LPA + Incentives',
-        duration: '1-week program',
-        image: quessProgramImage,
-      },
     }
 
     if (newProgramsMap[card.title]) {
@@ -414,7 +399,6 @@ const Programs = () => {
       .replace('ABC Finishing School Program - ', '')
       .replace('Housing Finance Pragati Program - ', '')
       .replace('Banking Sales Program - ', '')
-      .replace('Samriddhi Program - ', '')
   }
 
   useEffect(() => {
