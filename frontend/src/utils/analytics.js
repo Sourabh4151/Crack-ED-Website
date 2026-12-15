@@ -41,6 +41,42 @@ export function trackMicrositeClick(programName) {
   }
 }
 
+const HOST_PROGRAM_NAMES = {
+  'freechargegoldsm.crack-ed.com': 'GoldPro Career Program - Gold Loan Sales Manager',
+  'axisgoldsm.crack-ed.com': 'GoldPro Career Program - Gold Loan Sales Manager',
+  'yesbankso.crack-ed.com': 'Yes Bank Rise Program - Sales Officer',
+  'kotakmahindraro.crack-ed.com': 'Kotak Gold Excellence Program - Gold Loan Relationship Officer',
+  'bspso.crack-ed.com': 'Banking Sales Program - Business Development Executive',
+  'axisquessfse.crack-ed.com': 'Samriddhi Program - Field Executive',
+  'bandhanbankassistantmanager.crack-ed.com': 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
+  'herofinanceccm.crack-ed.com': 'Housing Finance Pragati Program - Central Credit Manager',
+  'herofinanceco.crack-ed.com': 'Housing Finance Pragati Program - Collection Officer',
+  'herofinancecom.crack-ed.com': 'Housing Finance Pragati Program - Credit and Operations Manager',
+  'herofinancerm.crack-ed.com': 'Housing Finance Pragati Program - Relationship Manager',
+  'piramal.crack-ed.com': 'Piramal ProEdge Program - Relationship Manager',
+  'mahindrafinancebe.crack-ed.com': 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)',
+  'kotakmahindraso.crack-ed.com': 'Talent Accelerator Program - Sales Executive',
+  'adityabirlanhim.crack-ed.com': 'ABC Finishing School Program - Certified Health Insurance Manager',
+  'avivads.crack-ed.com': 'Aviva Nirmaan Program - Direct Sales Executive',
+  'avivaas.crack-ed.com': 'Aviva Nirmaan Program - Agency Sales Executive',
+  'edtechse.crack-ed.com': 'EdTech Launchpad Program - Academic Counsellor',
+  'house-of-founders.crack-ed.com': 'House of Founders Fellowship',
+}
+
+/**
+ * Fire microsite_click from a header/footer URL using the hostname → program_name map.
+ */
+export function trackMicrositeClickFromUrl(url) {
+  if (!url || typeof url !== 'string') return
+  try {
+    const host = new URL(url, window.location.origin).hostname.replace(/^www\./, '')
+    const programName = HOST_PROGRAM_NAMES[host]
+    if (programName) trackMicrositeClick(programName)
+  } catch {
+    // Ignore malformed URLs.
+  }
+}
+
 /**
  * Fire when a user clicks through to the Channel Partner site.
  * Separate from microsite_click so partner traffic is not mixed with program clicks.

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import logoImage from '../../assets/crack-ed_new_logo.svg'
 import { appendUtmToUrl } from '../../services/crmService'
-import { trackChannelPartnerClick } from '../../utils/analytics'
+import { trackChannelPartnerClick, trackMicrositeClickFromUrl } from '../../utils/analytics'
 import './Header.css'
 
 /** Programs grouped for the header dropdown; all categories closed by default. */
@@ -277,7 +277,15 @@ setIsScrolled(prev => {
     }
     return (
       <li key={item.href}>
-        <a href={appendUtmToUrl(item.href)} target="_blank" rel="noopener noreferrer" onClick={closeMobileMenu}>
+        <a
+          href={appendUtmToUrl(item.href)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => {
+            trackMicrositeClickFromUrl(item.href)
+            closeMobileMenu()
+          }}
+        >
           {item.label}
         </a>
       </li>

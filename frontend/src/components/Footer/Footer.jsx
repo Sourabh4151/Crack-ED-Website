@@ -6,7 +6,7 @@ import linkedinIcon from '../../assets/linkedin_footer.png'
 import facebookIcon from '../../assets/facebook_footer.png'
 import youtubeIcon from '../../assets/youtube_footer.png'
 import { appendUtmToUrl } from '../../services/crmService'
-import { trackChannelPartnerClick } from '../../utils/analytics'
+import { trackChannelPartnerClick, trackMicrositeClickFromUrl } from '../../utils/analytics'
 import './Footer.css'
 
 const PROGRAMS = [
@@ -250,7 +250,12 @@ const Footer = () => {
                         <ul className="footer-links footer-job-links">
                           {program.links.map((item) => (
                             <li key={item.href}>
-                              <a href={appendUtmToUrl(item.href)} target="_blank" rel="noopener noreferrer">
+                              <a
+                                href={appendUtmToUrl(item.href)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackMicrositeClickFromUrl(item.href)}
+                              >
                                 {item.label}
                               </a>
                             </li>
