@@ -316,6 +316,10 @@
 }
 
 /* Program subgroup (e.g. Udaan): max 300px wide, 16px vertical gap (Figma Frame 592) */
+.programs-dropdown-subgroup--nested {
+  gap: 12px;
+}
+
 .programs-dropdown-subgroup {
   display: flex;
   flex-direction: column;

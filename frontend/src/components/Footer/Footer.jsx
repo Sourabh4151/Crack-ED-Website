@@ -19,6 +19,14 @@ const PROGRAMS = [
     ],
   },
   {
+    id: 'goldpro',
+    name: 'GoldPro Career Program',
+    link: '/programs',
+    links: [
+      { label: 'Gold Loan Sales Manager', href: 'https://freechargegoldsm.crack-ed.com/' },
+    ],
+  },
+  {
     id: 'yesbank-so',
     name: 'Yes Bank Rise Program',
     link: '/programs',

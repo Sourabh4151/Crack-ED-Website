@@ -6,6 +6,7 @@ export const LEAD_PROGRAMS = [
   'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
   'Banking Sales Program - Business Development Executive',
   'EdTech Launchpad Program - Academic Counsellor',
+  'GoldPro Career Program - Gold Loan Sales Manager',
   'Hero Housing Finance Pragati Program - Central Credit Manager',
   'Hero Housing Finance Pragati Program - Collection Officer',
   'Hero Housing Finance Pragati Program - Credit and Operations Manager',

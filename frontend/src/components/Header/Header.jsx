@@ -21,6 +21,12 @@ const PROGRAM_CATEGORIES = [
       {
         label: 'Core Programs',
         children: [
+          {
+            label: 'GoldPro Career Program',
+            children: [
+              { label: 'Gold Loan Sales Manager', href: 'https://freechargegoldsm.crack-ed.com/' },
+            ],
+          },
           { label: 'Yes Bank Rise Program', href: 'https://yesbankso.crack-ed.com/' },
           { label: 'Kotak Gold Excellence Program', href: 'https://kotakmahindraro.crack-ed.com/' },
           { label: 'PGP - Retail Banking', href: 'https://pgprb.crack-ed.com' },
@@ -258,24 +264,13 @@ setIsScrolled(prev => {
     })
   }
 
-  const renderProgramItem = (item, idx) => {
+  const renderProgramItem = (item, idx, nested = false) => {
     if (item.children) {
       return (
-        <li key={`${item.label}-${idx}`} className="programs-dropdown-subgroup">
+        <li key={`${item.label}-${idx}`} className={`programs-dropdown-subgroup${nested ? ' programs-dropdown-subgroup--nested' : ''}`}>
           <span className="programs-dropdown-subgroup-label">{item.label}</span>
           <ul className="programs-dropdown-sublist">
-            {item.children.map((child) => (
-              <li key={child.href}>
-                <a
-                  href={appendUtmToUrl(child.href)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={closeMobileMenu}
-                >
-                  {child.label}
-                </a>
-              </li>
-            ))}
+            {item.children.map((child, childIdx) => renderProgramItem(child, childIdx, true))}
           </ul>
         </li>
       )

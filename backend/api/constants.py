@@ -82,6 +82,8 @@ PROGRAM_TO_CENTER = {
     'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)': 'Mahindra - BE',
     'Yes Bank Rise Program': 'YESBANK-SO',
     'Yes Bank Rise Program - Sales Officer': 'YESBANK-SO',
+    'GoldPro Career Program': 'FREECHARGE BY AXIS BANK-GLSM',
+    'GoldPro Career Program - Gold Loan Sales Manager': 'FREECHARGE BY AXIS BANK-GLSM',
     'Talent Accelerator Program': 'KMPL-SO-DST',
     'Talent Accelerator Program - Sales Executive': 'KMPL-SO-DST',
     'Kotak Gold Excellence Program': 'Kotak Gold Excellence',

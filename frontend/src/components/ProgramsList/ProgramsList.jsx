@@ -30,6 +30,14 @@ const ProgramsList = () => {
   const programs = {
     Banking: [
       {
+        program: 'GoldPro Career Program',
+        role: 'Gold Loan Sales Manager',
+        details: [
+          'Join as a Gold Loan Sales Manager and secure a CTC of ₹4 LPA + Incentives.',
+          '21-days online program'
+        ]
+      },
+      {
         program: 'Yes Bank Rise Program',
         role: 'Sales Officer',
         details: [
@@ -239,6 +247,9 @@ const ProgramsList = () => {
     const role = item?.role
     const program = item?.program
     if (category === 'Banking') {
+      if (program === 'GoldPro Career Program' && role === 'Gold Loan Sales Manager') {
+        return 'https://freechargegoldsm.crack-ed.com/'
+      }
       if (program === 'Yes Bank Rise Program' && role === 'Sales Officer') return 'https://yesbankso.crack-ed.com/'
       if (program === 'Kotak Gold Excellence Program' && role === 'Gold Loan Relationship Officer') {
         return 'https://kotakmahindraro.crack-ed.com/'
@@ -327,7 +338,8 @@ const ProgramsList = () => {
       program === 'Postgraduate Program' ||
       program === 'Banking Sales Program' ||
       program === 'Samriddhi Program' ||
-      program === 'Elevate Banking Program'
+      program === 'Elevate Banking Program' ||
+      program === 'GoldPro Career Program'
     if (category === 'Banking' && program === 'Kotak Gold Excellence Program') {
       return <img src={kotakSmallBankLogo} alt="Kotak Bank" width="80" height="40" loading="lazy" decoding="async" className="program-logo-img program-logo-kotak-bank" />
     }
@@ -373,18 +385,20 @@ const ProgramsList = () => {
   const getAllProgramsInOrder = () => {
     const isTalentAccelerator = (item) => item.program === 'Talent Accelerator Program'
     const isYesBank = (item) => item.program === 'Yes Bank Rise Program'
+    const isGoldPro = (item) => item.program === 'GoldPro Career Program'
     const isAditya = (item) => item.program === 'ABC Finishing School Program'
     const isHeroCcm = (item) =>
       item.program === 'Hero Housing Finance Pragati Program' && item.role === 'Central Credit Manager'
     const nbfcWithoutCcm = programs.NBFC.filter((item) => !isHeroCcm(item))
     const otherBanking = programs.Banking.filter(
-      (item) => item.program !== 'Kotak Gold Excellence Program' && !isYesBank(item)
+      (item) => item.program !== 'Kotak Gold Excellence Program' && !isYesBank(item) && !isGoldPro(item)
     )
     const bandhanIndex = otherBanking.findIndex((item) => item.program === 'Bandhan Bank Aspiring Bank Champions Programme')
     return [
       ...withCategory('Insurance', programs.Insurance.filter(isAditya)),
       ...withCategory('NBFC', programs.NBFC.filter(isHeroCcm)),
       ...withCategory('Banking', programs.Banking.filter(isYesBank)),
+      ...withCategory('Banking', programs.Banking.filter(isGoldPro)),
       ...withCategory('EdTech', programs.EdTech),
       ...withCategory('Banking', programs.Banking.filter((item) => item.program === 'Kotak Gold Excellence Program')),
       ...withCategory('NBFC', nbfcWithoutCcm.slice(0, 5)),

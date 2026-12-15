@@ -98,14 +98,14 @@ const Stats = () => {
     {
       id: 1,
       icon: icon1,
-      value: "12+ Programs",
+      value: "15+ Programs",
       description: "A growing portfolio of job-linked programs across high-demand industries.",
       hoverText: "CROSS SECTOR CAREERS"
     },
     {
       id: 2,
       icon: icon2,
-      value: "Avg CTC of Rs 3.2 LPA",
+      value: "Avg CTC of Rs 3.75 LPA",
       description: "Our learners don't just get trained, they get paid what they deserve.",
       hoverText: "GROWTH THAT PAYS"
     },

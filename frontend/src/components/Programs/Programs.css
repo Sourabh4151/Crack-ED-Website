@@ -179,6 +179,12 @@ image.png.programs-section .program-details a,
   border-radius: 8px;
 }
 
+.program-mini-card-logo--goldpro {
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+}
+
 .program-mini-card-title {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
