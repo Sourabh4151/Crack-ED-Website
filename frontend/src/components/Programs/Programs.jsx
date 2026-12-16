@@ -304,8 +304,9 @@ const Programs = () => {
       'Talent Accelerator Program - Sales Executive': {
         programLabel: 'Talent Accelerator Program',
         logo: kotakLogo,
-        details: 'Join as a Sales Executive at Kotak Prime and secure a CTC of up to ₹3.5 LPA + Incentives',
+        details: 'Join as a Sales Executive (2-Wheeler Finance) at Kotak Prime and secure a CTC of up to ₹3.5 LPA + Incentives',
         duration: '21-days online program',
+        disclaimer: '*CTC for Delhi is ₹3.5 LPA, for other cities it is ₹3 LPA',
         image: kotakProgramImage,
       },
       'Aviva Nirmaan Program - Direct Sales Executive': {

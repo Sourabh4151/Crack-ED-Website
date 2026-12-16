@@ -182,9 +182,10 @@ const ProgramsList = () => {
         program: 'Talent Accelerator Program',
         role: 'Sales Executive',
         details: [
-          'Join as a Sales Executive at Kotak Prime and secure a CTC of up to ₹3.5 LPA + Incentives',
+          'Join as a Sales Executive (2-Wheeler Finance) at Kotak Prime and secure a CTC of up to ₹3.5 LPA + Incentives',
           '21-days online program'
-        ]
+        ],
+        disclaimer: '*CTC for Delhi is ₹3.5 LPA, for other cities it is ₹3 LPA'
       },
       {
         program: 'Finova VyaparaMitra Program',
