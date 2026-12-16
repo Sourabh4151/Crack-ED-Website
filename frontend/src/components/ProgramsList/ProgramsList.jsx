@@ -148,7 +148,7 @@ const ProgramsList = () => {
         program: 'Hero Housing Finance Pragati Program',
         role: 'Credit and Operations Manager',
         details: [
-          'Join as a Credit and Operations Manager and secure a CTC of Rs 4 LPA + incentives',
+          'Join as a Credit and Operations Manager and secure a CTC of Rs 4 LPA',
           '1-month program'
         ]
       },

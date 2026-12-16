@@ -274,7 +274,7 @@ const Programs = () => {
       'Housing Finance Pragati Program - Credit and Operations Manager': {
         programLabel: 'Housing Finance Pragati Program',
         logo: heroLogo,
-        details: 'Join as a Credit and Operations Manager and secure a CTC of Rs 4 LPA + incentives',
+        details: 'Join as a Credit and Operations Manager and secure a CTC of Rs 4 LPA',
         duration: '1-month program',
         image: heroComImage,
         mobileBackgroundPosition: '20% center',
