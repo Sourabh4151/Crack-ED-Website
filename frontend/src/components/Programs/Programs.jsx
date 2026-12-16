@@ -291,7 +291,7 @@ const Programs = () => {
         programLabel: 'Piramal ProEdge Program',
         logo: piramalCardLogo,
         details: 'Join as a Relationship Manager with a CTC of Rs 2.74 LPA + Variable upto 3 LPA',
-        duration: '3.5-month program',
+        duration: '5-week program',
         image: relationshipManagerPiramalImage,
       },
       'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)': {
