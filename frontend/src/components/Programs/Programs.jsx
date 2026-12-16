@@ -252,7 +252,7 @@ const Programs = () => {
       'Kotak Gold Excellence Program - Gold Loan Relationship Officer': {
         programLabel: 'Kotak Gold Excellence Program',
         logo: kotakBankLogo,
-        details: 'Join as an Associate (2-years Fixed Term Contract)* with a CTC of ₹3 LPA (Fixed) + Performance Linked Pay*',
+        details: 'Join as an Associate (2-years Fixed Term Contract)* with a CTC of ₹3.5 LPA (Fixed) + Performance Linked Pay*',
         duration: '1-month program',
         image: kotakGoldImage,
       },
