@@ -3,6 +3,7 @@ export const LEAD_PROGRAMS = [
   'ABC Finishing School Program - Certified Health Insurance Manager',
   'Aviva Nirmaan Program - Agency Sales Executive',
   'Aviva Nirmaan Program - Direct Sales Executive',
+  'Axis Bank Program - Virtual Relationship Manager',
   'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
   'Banking Sales Program - Business Development Executive',
   'EdTech Launchpad Program - Academic Counsellor',

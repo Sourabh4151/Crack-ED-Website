@@ -283,6 +283,12 @@
   object-fit: contain;
 }
 
+.programs-list .program-card-icon .program-logo-axis {
+  width: 36px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .programs-list .program-card-icon .program-logo-vedantu {
   width: 48px;
   height: 48px;

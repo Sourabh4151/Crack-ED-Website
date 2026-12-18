@@ -11,6 +11,14 @@ import './Footer.css'
 
 const PROGRAMS = [
   {
+    id: 'axis-vrm',
+    name: 'Axis Bank Virtual Relationship Manager Program',
+    link: '/programs',
+    links: [
+      { label: 'Virtual Relationship Manager', href: 'https://elevatevrm.crack-ed.com/' },
+    ],
+  },
+  {
     id: 'aditya',
     name: 'ABC Finishing School Program',
     link: '/programs',
@@ -140,14 +148,6 @@ const PROGRAMS = [
     link: '/programs',
     links: [
       { label: 'Relationship Officer', href: 'https://pgprb.crack-ed.com' },
-    ],
-  },
-  {
-    id: 'elevate',
-    name: 'Elevate Banking Program',
-    link: '/programs',
-    links: [
-      { label: 'Virtual Relationship Manager', href: 'https://elevatevrm.crack-ed.com/' },
     ],
   },
   {

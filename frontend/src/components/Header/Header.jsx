@@ -21,6 +21,7 @@ const PROGRAM_CATEGORIES = [
       {
         label: 'Core Programs',
         children: [
+          { label: 'Axis Bank Virtual Relationship Manager Program', href: 'https://elevatevrm.crack-ed.com/' },
           {
             label: 'GoldPro Career Program',
             children: [
@@ -30,7 +31,6 @@ const PROGRAM_CATEGORIES = [
           { label: 'Yes Bank Rise Program', href: 'https://yesbankso.crack-ed.com/' },
           { label: 'Kotak Gold Excellence Program', href: 'https://kotakmahindraro.crack-ed.com/' },
           { label: 'PGP - Retail Banking', href: 'https://pgprb.crack-ed.com' },
-          { label: 'Elevate Banking Program', href: 'https://elevatevrm.crack-ed.com/' },
           { label: 'Banking Sales Program', href: 'https://bspso.crack-ed.com' },
           { label: 'Samriddhi Program', href: 'https://axisquessfse.crack-ed.com/' },
         ],

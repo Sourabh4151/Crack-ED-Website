@@ -14,6 +14,7 @@ import heroSmallLogo from '../../assets/hero_small_logo.png'
 import rupyySmallLogo from '../../assets/rupyy_small_logo.png'
 import vedantuSmallLogo from '../../assets/Vedantu_small_logo.svg'
 import adityaSmallLogo from '../../assets/aditya-small.svg'
+import axisBankSmallLogo from '../../assets/Axis-bank-small.svg'
 import { trackMicrositeClick, markProgramsPageVisited } from '../../utils/analytics'
 import { appendUtmToUrl } from '../../services/crmService'
 import './ProgramsList.css'
@@ -29,6 +30,14 @@ const ProgramsList = () => {
 
   const programs = {
     Banking: [
+      {
+        program: 'Axis Bank Virtual Relationship Manager Program',
+        role: 'Virtual Relationship Manager',
+        details: [
+          'Join as an Assistant Manager and secure a CTC of minimum ₹3,35,874',
+          '5-weeks (166 hours) online program'
+        ]
+      },
       {
         program: 'GoldPro Career Program',
         role: 'Gold Loan Sales Manager',
@@ -79,15 +88,6 @@ const ProgramsList = () => {
         details: [
           'Join as a Relationship Officer - Mortgage Field Sale with a CTC of upto Rs 3.1 LPA + incentives',
           '3-week program'
-        ]
-      },
-      {
-        program: 'Elevate Banking Program',
-        role: 'Virtual Relationship Manager',
-        admissionClosed: true,
-        details: [
-          'Join as a Virtual Relationship Manager and secure a CTC of upto Rs 2.4 LPA',
-          '4-week program'
         ]
       },
       {
@@ -248,6 +248,9 @@ const ProgramsList = () => {
     const role = item?.role
     const program = item?.program
     if (category === 'Banking') {
+      if (program === 'Axis Bank Virtual Relationship Manager Program' && role === 'Virtual Relationship Manager') {
+        return 'https://elevatevrm.crack-ed.com/'
+      }
       if (program === 'GoldPro Career Program' && role === 'Gold Loan Sales Manager') {
         return 'https://freechargegoldsm.crack-ed.com/'
       }
@@ -262,7 +265,6 @@ const ProgramsList = () => {
       if (program === 'Postgraduate Program' && role === 'Relationship Officer') return 'https://pgprb.crack-ed.com'
       if (program === 'Banking Sales Program' && role === 'Business Development Executive') return 'https://bspso.crack-ed.com'
       if (program === 'Samriddhi Program' && role === 'Field Executive') return 'https://axisquessfse.crack-ed.com/'
-      if (program === 'Elevate Banking Program' && role === 'Virtual Relationship Manager') return 'https://elevatevrm.crack-ed.com/'
       return null
     }
 
@@ -339,8 +341,10 @@ const ProgramsList = () => {
       program === 'Postgraduate Program' ||
       program === 'Banking Sales Program' ||
       program === 'Samriddhi Program' ||
-      program === 'Elevate Banking Program' ||
       program === 'GoldPro Career Program'
+    if (category === 'Banking' && program === 'Axis Bank Virtual Relationship Manager Program') {
+      return <img src={axisBankSmallLogo} alt="Axis Bank" width="36" height="32" loading="lazy" decoding="async" className="program-logo-img program-logo-axis" />
+    }
     if (category === 'Banking' && program === 'Kotak Gold Excellence Program') {
       return <img src={kotakSmallBankLogo} alt="Kotak Bank" width="80" height="40" loading="lazy" decoding="async" className="program-logo-img program-logo-kotak-bank" />
     }
@@ -387,15 +391,17 @@ const ProgramsList = () => {
     const isTalentAccelerator = (item) => item.program === 'Talent Accelerator Program'
     const isYesBank = (item) => item.program === 'Yes Bank Rise Program'
     const isGoldPro = (item) => item.program === 'GoldPro Career Program'
+    const isAxisVrm = (item) => item.program === 'Axis Bank Virtual Relationship Manager Program'
     const isAditya = (item) => item.program === 'ABC Finishing School Program'
     const isHeroCcm = (item) =>
       item.program === 'Hero Housing Finance Pragati Program' && item.role === 'Central Credit Manager'
     const nbfcWithoutCcm = programs.NBFC.filter((item) => !isHeroCcm(item))
     const otherBanking = programs.Banking.filter(
-      (item) => item.program !== 'Kotak Gold Excellence Program' && !isYesBank(item) && !isGoldPro(item)
+      (item) => item.program !== 'Kotak Gold Excellence Program' && !isYesBank(item) && !isGoldPro(item) && !isAxisVrm(item)
     )
     const bandhanIndex = otherBanking.findIndex((item) => item.program === 'Bandhan Bank Aspiring Bank Champions Programme')
     return [
+      ...withCategory('Banking', programs.Banking.filter(isAxisVrm)),
       ...withCategory('Insurance', programs.Insurance.filter(isAditya)),
       ...withCategory('NBFC', programs.NBFC.filter(isHeroCcm)),
       ...withCategory('Banking', programs.Banking.filter(isYesBank)),

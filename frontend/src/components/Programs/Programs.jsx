@@ -42,6 +42,8 @@ import vedantuHomeLogo from '../../assets/vedantu-logo 1.svg'
 import adityaMainImage from '../../assets/aditya-main.jpg'
 import adityaLogo from '../../assets/aditya-logo.svg'
 import adityaSmallLogo from '../../assets/aditya-small.svg'
+import axisBankHomeImage from '../../assets/axis-bank-home.png'
+import axisBankSmallLogo from '../../assets/Axis-bank-small.svg'
 import { trackMicrositeClick } from '../../utils/analytics'
 import { appendUtmToUrl } from '../../services/crmService'
 import NorthEastIcon from '../icons/NorthEastIcon'
@@ -97,97 +99,104 @@ const Programs = () => {
   const programCards = [
     {
       id: 1,
+      logo: axisBankSmallLogo,
+      logoClass: 'program-mini-card-logo--axis',
+      title: 'Axis Bank Virtual Relationship Manager Program - Virtual Relationship Manager',
+      url: 'https://elevatevrm.crack-ed.com/',
+    },
+    {
+      id: 2,
       logo: udaanCardLogo,
       title: 'GoldPro Career Program - Gold Loan Sales Manager',
       url: 'https://freechargegoldsm.crack-ed.com/',
     },
     {
-      id: 2,
+      id: 3,
       logo: adityaSmallLogo,
       logoClass: 'program-mini-card-logo--aditya',
       title: 'ABC Finishing School Program - Certified Health Insurance Manager',
       url: 'https://adityabirlanhim.crack-ed.com/',
     },
     {
-      id: 3,
+      id: 4,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Central Credit Manager',
       url: 'https://herofinanceccm.crack-ed.com/',
     },
     {
-      id: 4,
+      id: 5,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Collection Officer',
       url: 'https://herofinanceco.crack-ed.com/',
     },
     {
-      id: 5,
+      id: 6,
       logo: udaanCardLogo,
       title: 'Yes Bank Rise Program - Sales Officer',
       url: 'https://yesbankso.crack-ed.com/',
     },
     {
-      id: 6,
+      id: 7,
       logo: vedantuSmallLogo,
       title: 'EdTech Launchpad Program',
       url: 'https://edtechse.crack-ed.com/',
     },
     {
-      id: 7,
+      id: 8,
       logo: kotakSmallBankLogo,
       title: 'Kotak Gold Excellence Program - Gold Loan Relationship Officer',
       url: 'https://kotakmahindraro.crack-ed.com/',
     },
     {
-      id: 8,
+      id: 9,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Relationship Manager',
       url: 'https://herofinancerm.crack-ed.com/',
     },
     {
-      id: 9,
+      id: 10,
       logo: heroSmallLogo,
       title: 'Housing Finance Pragati Program - Credit and Operations Manager',
       url: 'https://herofinancecom.crack-ed.com/',
     },
     {
-      id: 10,
+      id: 11,
       logo: bandhanMiniLogo,
       title: 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
       url: 'https://bandhanbankassistantmanager.crack-ed.com/',
     },
     {
-      id: 11,
+      id: 12,
       logo: kotakSmallLogo,
       title: 'Talent Accelerator Program - Sales Executive',
       url: 'https://kotakmahindraso.crack-ed.com/',
     },
     {
-      id: 12,
+      id: 13,
       logo: udaanCardLogo,
       title: 'Banking Sales Program - Business Development Executive',
       url: 'https://bspso.crack-ed.com',
     },
     {
-      id: 13,
+      id: 14,
       logo: mahindraFinanceSmallLogo,
       title: 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)',
       url: 'https://mahindrafinancebe.crack-ed.com/',
     },
     {
-      id: 14,
+      id: 15,
       logo: piramalCardLogo,
       title: 'Piramal ProEdge Program - Relationship Manager',
       url: 'https://piramal.crack-ed.com/portal',
     },
     {
-      id: 15,
+      id: 16,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Direct Sales Executive',
       url: 'https://avivads.crack-ed.com',
     },
     {
-      id: 16,
+      id: 17,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Agency Sales Executive',
       url: 'https://avivaas.crack-ed.com',
@@ -216,6 +225,14 @@ const Programs = () => {
     }
 
     const newProgramsMap = {
+      'Axis Bank Virtual Relationship Manager Program - Virtual Relationship Manager': {
+        programLabel: 'Axis Bank Virtual Relationship Manager Program',
+        logo: axisBankSmallLogo,
+        details: 'Join as an Assistant Manager and secure a CTC of minimum ₹3,35,874',
+        duration: '5-weeks (166 hours) online program',
+        image: axisBankHomeImage,
+        mobileBackgroundPosition: '30% center',
+      },
       'ABC Finishing School Program - Certified Health Insurance Manager': {
         programLabel: 'ABC Finishing School Program',
         logo: adityaLogo,
@@ -396,6 +413,7 @@ const Programs = () => {
     if (card.title === 'Talent Accelerator Program - Sales Executive') return 'Talent Accelerator Program - Sales Executive'
     if (card.title === 'Kotak Gold Excellence Program - Gold Loan Relationship Officer') return 'Kotak Gold Excellence - Gold Loan Relationship Officer'
     if (card.title === 'GoldPro Career Program - Gold Loan Sales Manager') return 'GoldPro - Gold Loan Sales Manager'
+    if (card.title === 'Axis Bank Virtual Relationship Manager Program - Virtual Relationship Manager') return 'Axis Bank - Virtual Relationship Manager'
     return card.title
   }
 
@@ -414,6 +432,7 @@ const Programs = () => {
       .replace('Kotak Gold Excellence Program - ', '')
       .replace('Yes Bank Rise Program - ', '')
       .replace('GoldPro Career Program - ', '')
+      .replace('Axis Bank Virtual Relationship Manager Program - ', '')
       .replace('ABC Finishing School Program - ', '')
       .replace('Housing Finance Pragati Program - ', '')
       .replace('Banking Sales Program - ', '')
