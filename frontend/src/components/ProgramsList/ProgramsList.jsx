@@ -14,7 +14,7 @@ import heroSmallLogo from '../../assets/hero_small_logo.png'
 import rupyySmallLogo from '../../assets/rupyy_small_logo.png'
 import vedantuSmallLogo from '../../assets/Vedantu_small_logo.svg'
 import adityaSmallLogo from '../../assets/aditya-small.svg'
-import axisBankSmallLogo from '../../assets/Axis-bank-small.svg'
+import axisBankSmallLogo from '../../assets/Axis-new_small.svg'
 import { trackMicrositeClick, markProgramsPageVisited } from '../../utils/analytics'
 import { appendUtmToUrl } from '../../services/crmService'
 import './ProgramsList.css'
@@ -343,7 +343,7 @@ const ProgramsList = () => {
       program === 'Samriddhi Program' ||
       program === 'GoldPro Career Program'
     if (category === 'Banking' && program === 'Axis Bank Virtual Relationship Manager Program') {
-      return <img src={axisBankSmallLogo} alt="Axis Bank" width="36" height="32" loading="lazy" decoding="async" className="program-logo-img program-logo-axis" />
+      return <img src={axisBankSmallLogo} alt="Axis Bank" width="65" height="65" loading="lazy" decoding="async" className="program-logo-img program-logo-axis" />
     }
     if (category === 'Banking' && program === 'Kotak Gold Excellence Program') {
       return <img src={kotakSmallBankLogo} alt="Kotak Bank" width="80" height="40" loading="lazy" decoding="async" className="program-logo-img program-logo-kotak-bank" />

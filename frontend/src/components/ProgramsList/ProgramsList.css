@@ -283,9 +283,17 @@
   object-fit: contain;
 }
 
+.programs-list .program-card-icon:has(.program-logo-axis) {
+  width: 65px;
+  height: 65px;
+  padding: 0;
+  background: transparent;
+}
+
 .programs-list .program-card-icon .program-logo-axis {
-  width: 36px;
-  height: 32px;
+  width: 65px;
+  height: 65px;
+  border-radius: 100px;
   object-fit: contain;
 }
 

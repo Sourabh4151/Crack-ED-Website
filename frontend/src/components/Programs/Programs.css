@@ -185,10 +185,17 @@ image.png.programs-section .program-details a,
   border-radius: 0;
 }
 
+.program-mini-card-logo-wrap:has(.program-mini-card-logo--axis) {
+  width: 65px;
+  height: 65px;
+  padding: 0;
+  background: transparent;
+}
+
 .program-mini-card-logo--axis {
-  width: 32px;
-  height: 28px;
-  border-radius: 0;
+  width: 65px;
+  height: 65px;
+  border-radius: 100px;
 }
 
 .program-mini-card-title {
@@ -1044,10 +1051,16 @@ image.png.programs-section .program-details a,
     border-radius: 8px;
   }
 
+  .program-mini-card-logo-wrap:has(.program-mini-card-logo--axis) {
+    width: 65px;
+    height: 65px;
+    padding: 0;
+  }
+
   .program-mini-card-logo--axis {
-    width: 28px;
-    height: 25px;
-    border-radius: 0;
+    width: 65px;
+    height: 65px;
+    border-radius: 100px;
   }
 
   .program-mini-card-title {
