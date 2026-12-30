@@ -35,7 +35,7 @@ import heroSmallLogo from '../../assets/hero_small_logo.png'
 import yesBankSoImage from '../../assets/yesbank-so.png'
 import goldProImage from '../../assets/GoldPro.png'
 import bandhanBankLogo from '../../assets/bandhan_bank_logo.webp'
-import bandhanMiniLogo from '../../assets/animation_bandhan_logo.svg'
+// import bandhanMiniLogo from '../../assets/animation_bandhan_logo.svg'
 import edtechLargeImage from '../../assets/Edtech_larg.png'
 import vedantuSmallLogo from '../../assets/Vedantu_small_logo.svg'
 import vedantuHomeLogo from '../../assets/vedantu-logo 1.svg'
@@ -161,42 +161,36 @@ const Programs = () => {
     },
     {
       id: 11,
-      logo: bandhanMiniLogo,
-      title: 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
-      url: 'https://bandhanbankassistantmanager.crack-ed.com/',
-    },
-    {
-      id: 12,
       logo: kotakSmallLogo,
       title: 'Talent Accelerator Program - Sales Executive',
       url: 'https://kotakmahindraso.crack-ed.com/',
     },
     {
-      id: 13,
+      id: 12,
       logo: udaanCardLogo,
       title: 'Banking Sales Program - Business Development Executive',
       url: 'https://bspso.crack-ed.com',
     },
     {
-      id: 14,
+      id: 13,
       logo: mahindraFinanceSmallLogo,
       title: 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)',
       url: 'https://mahindrafinancebe.crack-ed.com/',
     },
     {
-      id: 15,
+      id: 14,
       logo: piramalCardLogo,
       title: 'Piramal ProEdge Program - Relationship Manager',
       url: 'https://piramal.crack-ed.com/portal',
     },
     {
-      id: 16,
+      id: 15,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Direct Sales Executive',
       url: 'https://avivads.crack-ed.com',
     },
     {
-      id: 17,
+      id: 16,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Agency Sales Executive',
       url: 'https://avivaas.crack-ed.com',
@@ -403,7 +397,7 @@ const Programs = () => {
   const getSmallCardTitle = (card) => {
     if (card.title === 'ABC Finishing School Program - Certified Health Insurance Manager') return 'ABC Finishing School - Health Insurance Manager'
     if (card.title === 'EdTech Launchpad Program') return 'EdTech Launchpad - Academic Counsellor'
-    if (card.title === 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager') return 'Bandhan Bank Aspiring Bank Champions - Assistant Manager'
+    // if (card.title === 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager') return 'Bandhan Bank Aspiring Bank Champions - Assistant Manager'
     if (card.title === 'Banking Sales Program - Business Development Executive') return 'Banking Sales - Business Development Executive'
     if (card.title === 'Housing Finance Pragati Program - Relationship Manager') return 'Housing Finance Pragati - Relationship Manager'
     if (card.title === 'Housing Finance Pragati Program - Collection Officer') return 'Housing Finance Pragati - Collection Officer'
