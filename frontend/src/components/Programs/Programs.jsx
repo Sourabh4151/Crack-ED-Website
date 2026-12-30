@@ -35,7 +35,7 @@ import heroSmallLogo from '../../assets/hero_small_logo.png'
 import yesBankSoImage from '../../assets/yesbank-so.png'
 import goldProImage from '../../assets/GoldPro.png'
 import bandhanBankLogo from '../../assets/bandhan_bank_logo.webp'
-// import bandhanMiniLogo from '../../assets/animation_bandhan_logo.svg'
+import bandhanMiniLogo from '../../assets/animation_bandhan_logo.svg'
 import edtechLargeImage from '../../assets/Edtech_larg.png'
 import vedantuSmallLogo from '../../assets/Vedantu_small_logo.svg'
 import vedantuHomeLogo from '../../assets/vedantu-logo 1.svg'
@@ -161,36 +161,42 @@ const Programs = () => {
     },
     {
       id: 11,
+      logo: bandhanMiniLogo,
+      title: 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager',
+      url: 'https://bandhanbankassistantmanager.crack-ed.com/',
+    },
+    {
+      id: 12,
       logo: kotakSmallLogo,
       title: 'Talent Accelerator Program - Sales Executive',
       url: 'https://kotakmahindraso.crack-ed.com/',
     },
     {
-      id: 12,
+      id: 13,
       logo: udaanCardLogo,
       title: 'Banking Sales Program - Business Development Executive',
       url: 'https://bspso.crack-ed.com',
     },
     {
-      id: 13,
+      id: 14,
       logo: mahindraFinanceSmallLogo,
       title: 'Mahindra Finance Prarambh Program - Business Executive (Vehicle Loan - Field Sales)',
       url: 'https://mahindrafinancebe.crack-ed.com/',
     },
     {
-      id: 14,
+      id: 15,
       logo: piramalCardLogo,
       title: 'Piramal ProEdge Program - Relationship Manager',
       url: 'https://piramal.crack-ed.com/portal',
     },
     {
-      id: 15,
+      id: 16,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Direct Sales Executive',
       url: 'https://avivads.crack-ed.com',
     },
     {
-      id: 16,
+      id: 17,
       logo: avivaSmallLogo,
       title: 'Aviva Nirmaan Program - Agency Sales Executive',
       url: 'https://avivaas.crack-ed.com',
@@ -370,25 +376,25 @@ const Programs = () => {
     }
 
     // Lenskart EyeTech cards
-      const detailsMap = {
-        'Lenskart EyeTech Program - Clinical Technician': {
-          details: 'Join as a Clinical Technician with a CTC of Rs 2.64 LPA',
-          duration: '6-months program',
-        },
-        'Lenskart EyeTech Program - Retail Sales Associate': {
-          details: 'Join as a Sales Associate with a CTC of Rs 3.5 LPA',
-          duration: '5-week program',
-        },
-      }
-      return {
-        logo: lenskartLogo,
-        programLabel: 'Lenskart EyeTech Program',
-        title: card.title,
-        details: detailsMap[card.title]?.details || 'Join our program',
-        duration: detailsMap[card.title]?.duration || '2-month program',
-        image: imageMap[card.title] || lenskartStoreImage,
-        mobileImage: imageMap[card.title] || lenskartStoreImage,
-      }
+    const detailsMap = {
+      'Lenskart EyeTech Program - Clinical Technician': {
+        details: 'Join as a Clinical Technician with a CTC of Rs 2.64 LPA',
+        duration: '6-months program',
+      },
+      'Lenskart EyeTech Program - Retail Sales Associate': {
+        details: 'Join as a Sales Associate with a CTC of Rs 3.5 LPA',
+        duration: '5-week program',
+      },
+    }
+    return {
+      logo: lenskartLogo,
+      programLabel: 'Lenskart EyeTech Program',
+      title: card.title,
+      details: detailsMap[card.title]?.details || 'Join our program',
+      duration: detailsMap[card.title]?.duration || '2-month program',
+      image: imageMap[card.title] || lenskartStoreImage,
+      mobileImage: imageMap[card.title] || lenskartStoreImage,
+    }
   }
 
   const currentProgramDetails = getProgramDetailsForCard(programCards[featuredCardIndex])
@@ -397,7 +403,7 @@ const Programs = () => {
   const getSmallCardTitle = (card) => {
     if (card.title === 'ABC Finishing School Program - Certified Health Insurance Manager') return 'ABC Finishing School - Health Insurance Manager'
     if (card.title === 'EdTech Launchpad Program') return 'EdTech Launchpad - Academic Counsellor'
-    // if (card.title === 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager') return 'Bandhan Bank Aspiring Bank Champions - Assistant Manager'
+    if (card.title === 'Bandhan Bank Aspiring Bank Champions Programme - Assistant Manager') return 'Bandhan Bank Aspiring Bank Champions - Assistant Manager'
     if (card.title === 'Banking Sales Program - Business Development Executive') return 'Banking Sales - Business Development Executive'
     if (card.title === 'Housing Finance Pragati Program - Relationship Manager') return 'Housing Finance Pragati - Relationship Manager'
     if (card.title === 'Housing Finance Pragati Program - Collection Officer') return 'Housing Finance Pragati - Collection Officer'
@@ -575,104 +581,104 @@ const Programs = () => {
             <p className="programs-subtitle">Built for real roles. Backed by real employers.</p>
           </div>
           {!isDesktopPrograms && (
-          <div className="mobilesection">
-            <div className="mobile-program-cards-wrapper">
-              <div className="mobile-program-cards">
-                {programCards.map((card) => {
-                  const details = getProgramDetailsForCard(card)
-                  if (!details) return null
-                  const mobileBackgroundPosition =
-                    details.mobileBackgroundPosition ??
-                    (details.programLabel === 'Mahindra Finance Prarambh Program' ? '30% center' : 'center')
-                  return (
-                    <a
-                      key={card.id}
-                      href={appendUtmToUrl(card.url)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mobile-program-card-link"
-                      aria-label={`Learn more about ${card.title}`}
-                      onClick={() => trackMicrositeClick(card.title)}
-                    >
-                      <div className="mobile-program-card">
-                        <div className="mobile-program-card-image">
-                          <img
-                            src={details.mobileImage || details.image}
-                            alt={getDisplayTitle(details.title) || details.programLabel || ''}
-                            width="304"
-                            height="478"
-                            loading="lazy"
-                            decoding="async"
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              objectFit: 'cover',
-                              objectPosition: mobileBackgroundPosition
-                            }}
-                          />
-                          <div className="mobile-program-card-content">
-                            {(() => {
-                              const logoInfo = getProgramHomeLogo(details.programLabel || 'Lenskart Program')
-                              if (!logoInfo) return null
-                              const isAviva = logoInfo.alt === 'Aviva'
-                              const isMahindra = logoInfo.alt === 'Mahindra Finance'
-                              const isBandhan = logoInfo.alt === 'Bandhan Bank'
-                              const isKotakBank = logoInfo.alt === 'Kotak Bank'
-                              const isVedantu = logoInfo.alt === 'Vedantu'
-                              const isAditya = logoInfo.alt === 'ABC Finishing School'
-                              return (
-                                <div className={`mobile-program-card-logo${isAviva ? ' mobile-program-card-logo--aviva' : ''}${isMahindra ? ' mobile-program-card-logo--mahindra' : ''}${isBandhan ? ' mobile-program-card-logo--bandhan' : ''}${isKotakBank ? ' mobile-program-card-logo--kotak-bank' : ''}${isVedantu ? ' mobile-program-card-logo--vedantu' : ''}${isAditya ? ' mobile-program-card-logo--aditya' : ''}`}>
-                                  <img src={logoInfo.src} alt={logoInfo.alt} width="160" height="28" loading="lazy" decoding="async" />
+            <div className="mobilesection">
+              <div className="mobile-program-cards-wrapper">
+                <div className="mobile-program-cards">
+                  {programCards.map((card) => {
+                    const details = getProgramDetailsForCard(card)
+                    if (!details) return null
+                    const mobileBackgroundPosition =
+                      details.mobileBackgroundPosition ??
+                      (details.programLabel === 'Mahindra Finance Prarambh Program' ? '30% center' : 'center')
+                    return (
+                      <a
+                        key={card.id}
+                        href={appendUtmToUrl(card.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mobile-program-card-link"
+                        aria-label={`Learn more about ${card.title}`}
+                        onClick={() => trackMicrositeClick(card.title)}
+                      >
+                        <div className="mobile-program-card">
+                          <div className="mobile-program-card-image">
+                            <img
+                              src={details.mobileImage || details.image}
+                              alt={getDisplayTitle(details.title) || details.programLabel || ''}
+                              width="304"
+                              height="478"
+                              loading="lazy"
+                              decoding="async"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover',
+                                objectPosition: mobileBackgroundPosition
+                              }}
+                            />
+                            <div className="mobile-program-card-content">
+                              {(() => {
+                                const logoInfo = getProgramHomeLogo(details.programLabel || 'Lenskart Program')
+                                if (!logoInfo) return null
+                                const isAviva = logoInfo.alt === 'Aviva'
+                                const isMahindra = logoInfo.alt === 'Mahindra Finance'
+                                const isBandhan = logoInfo.alt === 'Bandhan Bank'
+                                const isKotakBank = logoInfo.alt === 'Kotak Bank'
+                                const isVedantu = logoInfo.alt === 'Vedantu'
+                                const isAditya = logoInfo.alt === 'ABC Finishing School'
+                                return (
+                                  <div className={`mobile-program-card-logo${isAviva ? ' mobile-program-card-logo--aviva' : ''}${isMahindra ? ' mobile-program-card-logo--mahindra' : ''}${isBandhan ? ' mobile-program-card-logo--bandhan' : ''}${isKotakBank ? ' mobile-program-card-logo--kotak-bank' : ''}${isVedantu ? ' mobile-program-card-logo--vedantu' : ''}${isAditya ? ' mobile-program-card-logo--aditya' : ''}`}>
+                                    <img src={logoInfo.src} alt={logoInfo.alt} width="160" height="28" loading="lazy" decoding="async" />
+                                  </div>
+                                )
+                              })()}
+                              <div className="mobile-program-card-label">{details.shortProgramLabel ?? details.programLabel}</div>
+                              <div className="mobile-program-card-title">{getDisplayTitle(details.title)}</div>
+                              <div className="mobile-program-card-details">
+                                <div className="mobile-program-card-detail">
+                                  <img src={checkinbg} alt="" className="mobile-program-check" width="16" height="16" loading="lazy" decoding="async" />
+                                  <span><DetailsText text={details.details} /></span>
                                 </div>
-                              )
-                            })()}
-                            <div className="mobile-program-card-label">{details.shortProgramLabel ?? details.programLabel}</div>
-                            <div className="mobile-program-card-title">{getDisplayTitle(details.title)}</div>
-                            <div className="mobile-program-card-details">
-                              <div className="mobile-program-card-detail">
-                                <img src={checkinbg} alt="" className="mobile-program-check" width="16" height="16" loading="lazy" decoding="async" />
-                                <span><DetailsText text={details.details} /></span>
+                                <div className="mobile-program-card-detail">
+                                  <img src={checkinbg} alt="" className="mobile-program-check" width="16" height="16" loading="lazy" decoding="async" />
+                                  <span>{details.duration}</span>
+                                </div>
+                                {details.disclaimer && (
+                                  <p className="mobile-program-disclaimer">{details.disclaimer}</p>
+                                )}
                               </div>
-                              <div className="mobile-program-card-detail">
-                                <img src={checkinbg} alt="" className="mobile-program-check" width="16" height="16" loading="lazy" decoding="async" />
-                                <span>{details.duration}</span>
-                              </div>
-                              {details.disclaimer && (
-                                <p className="mobile-program-disclaimer">{details.disclaimer}</p>
-                              )}
                             </div>
                           </div>
+                          <div className="mobile-program-card-footer">
+                            <span className="mobile-program-learn-more">
+                              Learn More
+                              <svg
+                                className="mobile-program-learn-more-arrow"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <path
+                                  d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </span>
+                          </div>
                         </div>
-                        <div className="mobile-program-card-footer">
-                          <span className="mobile-program-learn-more">
-                            Learn More
-                            <svg
-                              className="mobile-program-learn-more-arrow"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              xmlns="http://www.w3.org/2000/svg"
-                              aria-hidden="true"
-                              focusable="false"
-                            >
-                              <path
-                                d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          </span>
-                        </div>
-                      </div>
-                    </a>
-                  )
-                })}
+                      </a>
+                    )
+                  })}
+                </div>
               </div>
             </div>
-          </div>
           )}
           <div className="btnadjustment">
             <Link
@@ -687,160 +693,160 @@ const Programs = () => {
         </div>
 
         {isDesktopPrograms && (
-        <div
-          className="programs-background-container"
-          style={{
-            backgroundImage: `url(${currentProgramDetails?.image || lenskartStoreImage})`,
-            backgroundPosition: 'center 60%',
-          }}
-        >
-          <div className="progress-bar-container-top">
-            <div
-              key={currentCardIndex}
-              className="progress-bar progress-bar--run"
-            ></div>
-          </div>
-          <div className="programs-content-wrapper">
-            <div className="programs-main-container">
-              {currentProgramDetails && (
-                <div className="program-card">
-                  <div className="program-card-content">
-                    <div className="program-card-panel">
-                      {(() => {
-                        const programLabel = currentProgramDetails.programLabel || 'Lenskart Program'
-                        const logoInfo = getProgramHomeLogo(programLabel)
-                        if (!logoInfo) return null
-                        const isMahindra = logoInfo.alt === 'Mahindra Finance'
-                        const isBandhan = logoInfo.alt === 'Bandhan Bank'
-                        const isKotakBank = logoInfo.alt === 'Kotak Bank'
-                        const isVedantu = logoInfo.alt === 'Vedantu'
-                        const isAditya = logoInfo.alt === 'ABC Finishing School'
-                        return (
-                          <div className={`program-logo-above${isMahindra ? ' program-logo-above--mahindra' : ''}${isBandhan ? ' program-logo-above--bandhan' : ''}${isKotakBank ? ' program-logo-above--kotak-bank' : ''}${isVedantu ? ' program-logo-above--vedantu' : ''}${isAditya ? ' program-logo-above--aditya' : ''}`}>
-                            <img src={logoInfo.src} alt={logoInfo.alt} width="180" height="40" decoding="async" />
-                          </div>
-                        )
-                      })()}
-                      <div className="program-card-label">
-                        {currentProgramDetails.programLabel || 'Lenskart Program'}
-                      </div>
-                      <div className="program-details">
-                        <div className="program-card-title">
-                          {getDisplayTitle(currentProgramDetails.title)}
+          <div
+            className="programs-background-container"
+            style={{
+              backgroundImage: `url(${currentProgramDetails?.image || lenskartStoreImage})`,
+              backgroundPosition: 'center 60%',
+            }}
+          >
+            <div className="progress-bar-container-top">
+              <div
+                key={currentCardIndex}
+                className="progress-bar progress-bar--run"
+              ></div>
+            </div>
+            <div className="programs-content-wrapper">
+              <div className="programs-main-container">
+                {currentProgramDetails && (
+                  <div className="program-card">
+                    <div className="program-card-content">
+                      <div className="program-card-panel">
+                        {(() => {
+                          const programLabel = currentProgramDetails.programLabel || 'Lenskart Program'
+                          const logoInfo = getProgramHomeLogo(programLabel)
+                          if (!logoInfo) return null
+                          const isMahindra = logoInfo.alt === 'Mahindra Finance'
+                          const isBandhan = logoInfo.alt === 'Bandhan Bank'
+                          const isKotakBank = logoInfo.alt === 'Kotak Bank'
+                          const isVedantu = logoInfo.alt === 'Vedantu'
+                          const isAditya = logoInfo.alt === 'ABC Finishing School'
+                          return (
+                            <div className={`program-logo-above${isMahindra ? ' program-logo-above--mahindra' : ''}${isBandhan ? ' program-logo-above--bandhan' : ''}${isKotakBank ? ' program-logo-above--kotak-bank' : ''}${isVedantu ? ' program-logo-above--vedantu' : ''}${isAditya ? ' program-logo-above--aditya' : ''}`}>
+                              <img src={logoInfo.src} alt={logoInfo.alt} width="180" height="40" decoding="async" />
+                            </div>
+                          )
+                        })()}
+                        <div className="program-card-label">
+                          {currentProgramDetails.programLabel || 'Lenskart Program'}
                         </div>
-                        <ul className="program-info-list">
-                          <li><DetailsText text={currentProgramDetails.details} /></li>
-                          <li>{currentProgramDetails.duration}</li>
-                        </ul>
-                        {currentProgramDetails.disclaimer && (
-                          <p className="program-disclaimer">{currentProgramDetails.disclaimer}</p>
-                        )}
-                        <a
-                          href={appendUtmToUrl(programCards[featuredCardIndex]?.url || '#')}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Learn more about ${programCards[featuredCardIndex]?.title || currentProgramDetails.programLabel}`}
-                          onClick={() => trackMicrositeClick(programCards[featuredCardIndex]?.title)}
-                        >
-                          <button className="learn-more-button">
-                            Learn More
-                            <span
-                              aria-hidden="true"
-                              style={{
-                                position: 'absolute',
-                                width: 1,
-                                height: 1,
-                                padding: 0,
-                                margin: -1,
-                                overflow: 'hidden',
-                                clip: 'rect(0, 0, 0, 0)',
-                                whiteSpace: 'nowrap',
-                                border: 0,
-                              }}
-                            >
-                              {` about ${programCards[featuredCardIndex]?.title || currentProgramDetails.programLabel}`}
-                            </span>
-                          </button>
-                        </a>
+                        <div className="program-details">
+                          <div className="program-card-title">
+                            {getDisplayTitle(currentProgramDetails.title)}
+                          </div>
+                          <ul className="program-info-list">
+                            <li><DetailsText text={currentProgramDetails.details} /></li>
+                            <li>{currentProgramDetails.duration}</li>
+                          </ul>
+                          {currentProgramDetails.disclaimer && (
+                            <p className="program-disclaimer">{currentProgramDetails.disclaimer}</p>
+                          )}
+                          <a
+                            href={appendUtmToUrl(programCards[featuredCardIndex]?.url || '#')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Learn more about ${programCards[featuredCardIndex]?.title || currentProgramDetails.programLabel}`}
+                            onClick={() => trackMicrositeClick(programCards[featuredCardIndex]?.title)}
+                          >
+                            <button className="learn-more-button">
+                              Learn More
+                              <span
+                                aria-hidden="true"
+                                style={{
+                                  position: 'absolute',
+                                  width: 1,
+                                  height: 1,
+                                  padding: 0,
+                                  margin: -1,
+                                  overflow: 'hidden',
+                                  clip: 'rect(0, 0, 0, 0)',
+                                  whiteSpace: 'nowrap',
+                                  border: 0,
+                                }}
+                              >
+                                {` about ${programCards[featuredCardIndex]?.title || currentProgramDetails.programLabel}`}
+                              </span>
+                            </button>
+                          </a>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="program-card-image">
-                    <img src={currentProgramDetails.image} alt={currentProgramDetails.programLabel || currentProgramDetails.title || ''} className="program-store-image" width="800" height="500" decoding="async" />
+                    <div className="program-card-image">
+                      <img src={currentProgramDetails.image} alt={currentProgramDetails.programLabel || currentProgramDetails.title || ''} className="program-store-image" width="800" height="500" decoding="async" />
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-
-            <div className="program-cards-carousel">
-              <div className="program-cards-wrapper">
-                <div
-                  className="program-cards-container"
-                  ref={carouselRef}
-                  onWheel={(e) => e.preventDefault()}
-                  onTouchMove={(e) => e.preventDefault()}
-                  onMouseDown={(e) => e.preventDefault()}
-                >
-                  {programCards.map((card, index) => (
-                    <a
-                      key={card.id}
-                      href={appendUtmToUrl(card.url)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="program-mini-card-link"
-                      ref={(el) => (cardRefs.current[index] = el)}
-                      onClick={() => trackMicrositeClick(card.title)}
-                    >
-                      <div className="program-mini-card">
-                        <div className="program-mini-card-logo-wrap">
-                          <img src={card.logo} alt={card.title} className={`program-mini-card-logo${card.logoClass ? ` ${card.logoClass}` : ''}`} width="40" height="40" loading="lazy" decoding="async" />
-                        </div>
-                        <p className="program-mini-card-title">{getSmallCardTitle(card)}</p>
-                      </div>
-                    </a>
-                  ))}
-                  {/* First two cards repeated so the track can step forward without rewinding */}
-                  {programCards.slice(0, 2).map((card, index) => (
-                    <a
-                      key={`${card.id}-duplicate`}
-                      href={appendUtmToUrl(card.url)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="program-mini-card-link"
-                      ref={(el) => (cardRefs.current[programCards.length + index] = el)}
-                      onClick={() => trackMicrositeClick(card.title)}
-                    >
-                      <div className="program-mini-card">
-                        <div className="program-mini-card-logo-wrap">
-                          <img src={card.logo} alt={card.title} className={`program-mini-card-logo${card.logoClass ? ` ${card.logoClass}` : ''}`} width="40" height="40" loading="lazy" decoding="async" />
-                        </div>
-                        <p className="program-mini-card-title">{getSmallCardTitle(card)}</p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
+                )}
               </div>
-              <div className="program-cards-navigation">
-                <div className="navigation-controls">
-                  <button type="button" className="card-nav-arrow" onClick={prevCard} aria-label="Previous program">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <line x1="19" y1="12" x2="5" y2="12"></line>
-                      <polyline points="12 19 5 12 12 5"></polyline>
-                    </svg>
-                  </button>
-                  <span className="card-nav-indicator">{currentCardIndex + 1} / {Math.max(1, programCards.length)}</span>
-                  <button type="button" className="card-nav-arrow" onClick={nextCard} aria-label="Next program">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </button>
+
+              <div className="program-cards-carousel">
+                <div className="program-cards-wrapper">
+                  <div
+                    className="program-cards-container"
+                    ref={carouselRef}
+                    onWheel={(e) => e.preventDefault()}
+                    onTouchMove={(e) => e.preventDefault()}
+                    onMouseDown={(e) => e.preventDefault()}
+                  >
+                    {programCards.map((card, index) => (
+                      <a
+                        key={card.id}
+                        href={appendUtmToUrl(card.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="program-mini-card-link"
+                        ref={(el) => (cardRefs.current[index] = el)}
+                        onClick={() => trackMicrositeClick(card.title)}
+                      >
+                        <div className="program-mini-card">
+                          <div className="program-mini-card-logo-wrap">
+                            <img src={card.logo} alt={card.title} className={`program-mini-card-logo${card.logoClass ? ` ${card.logoClass}` : ''}`} width="40" height="40" loading="lazy" decoding="async" />
+                          </div>
+                          <p className="program-mini-card-title">{getSmallCardTitle(card)}</p>
+                        </div>
+                      </a>
+                    ))}
+                    {/* First two cards repeated so the track can step forward without rewinding */}
+                    {programCards.slice(0, 2).map((card, index) => (
+                      <a
+                        key={`${card.id}-duplicate`}
+                        href={appendUtmToUrl(card.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="program-mini-card-link"
+                        ref={(el) => (cardRefs.current[programCards.length + index] = el)}
+                        onClick={() => trackMicrositeClick(card.title)}
+                      >
+                        <div className="program-mini-card">
+                          <div className="program-mini-card-logo-wrap">
+                            <img src={card.logo} alt={card.title} className={`program-mini-card-logo${card.logoClass ? ` ${card.logoClass}` : ''}`} width="40" height="40" loading="lazy" decoding="async" />
+                          </div>
+                          <p className="program-mini-card-title">{getSmallCardTitle(card)}</p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <div className="program-cards-navigation">
+                  <div className="navigation-controls">
+                    <button type="button" className="card-nav-arrow" onClick={prevCard} aria-label="Previous program">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                      </svg>
+                    </button>
+                    <span className="card-nav-indicator">{currentCardIndex + 1} / {Math.max(1, programCards.length)}</span>
+                    <button type="button" className="card-nav-arrow" onClick={nextCard} aria-label="Next program">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
         )}
       </div>
     </section>

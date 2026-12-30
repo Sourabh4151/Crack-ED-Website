@@ -74,7 +74,7 @@ const ProgramsList = () => {
       {
         program: 'Bandhan Bank Aspiring Bank Champions Programme',
         role: 'Assistant Manager',
-        admissionClosed: true,
+        isPremium: true,
         details: [
           'Join as an Assistant Manager with a CTC of 4 LPA*',
           '6-month program'
