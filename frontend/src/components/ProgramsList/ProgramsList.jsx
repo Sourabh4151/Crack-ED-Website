@@ -74,7 +74,7 @@ const ProgramsList = () => {
       {
         program: 'Bandhan Bank Aspiring Bank Champions Programme',
         role: 'Assistant Manager',
-        isPremium: true,
+        admissionClosed: true,
         details: [
           'Join as an Assistant Manager with a CTC of 4 LPA*',
           '6-month program'
@@ -101,6 +101,7 @@ const ProgramsList = () => {
       {
         program: 'Samriddhi Program',
         role: 'Field Executive',
+        admissionClosed: true,
         details: [
           'Join as a Field Executive and secure a CTC of upto Rs 2.46 LPA + Incentives',
           '1-week program'
@@ -310,7 +311,7 @@ const ProgramsList = () => {
           return null
       }
     }
-    
+
     if (category === 'Insurance') {
       if (program === 'ABC Finishing School Program' && role === 'Certified Health Insurance Manager') {
         return 'https://adityabirlanhim.crack-ed.com/'
@@ -426,11 +427,11 @@ const ProgramsList = () => {
   const normalizedQuery = searchQuery.trim().toLowerCase()
   const filteredPrograms = normalizedQuery
     ? displayedPrograms.filter((item) => {
-        const searchable = [item.program, item.role, item.category, ...item.details]
-          .join(' ')
-          .toLowerCase()
-        return searchable.includes(normalizedQuery)
-      })
+      const searchable = [item.program, item.role, item.category, ...item.details]
+        .join(' ')
+        .toLowerCase()
+      return searchable.includes(normalizedQuery)
+    })
     : displayedPrograms
 
   return (
@@ -533,8 +534,8 @@ const ProgramsList = () => {
                     View Details
                     <span className="view-details-arrow">
                       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M7.5 4L12.5 10L7.5 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        <line x1="7.5" y1="10" x2="0" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        <path d="M7.5 4L12.5 10L7.5 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        <line x1="7.5" y1="10" x2="0" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                       </svg>
                     </span>
                   </span>
