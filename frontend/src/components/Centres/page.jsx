@@ -10,18 +10,11 @@ const centres = [
     mapQuery: "Imperia Mindspace, Sector 62, Gurgaon, Haryana, India",
   },
   {
-    name: "Jaipur",
+    name: "Hyderabad",
     details:
-      "372-B, Adarsh Nagar, Near Bhag Singh Chowk, Jaipur, Rajasthan 302004",
+      "8-2-618/2, Reliance Hamsafar Building, Mithila Nagar, Banjara Hills, Hyderabad, Telangana 500034",
     mapQuery:
-      "372-B, Adarsh Nagar, Near Bhag Singh Chowk, Jaipur, Rajasthan 302004",
-  },
-  {
-    name: "Indore",
-    details:
-      "14 DF, Scheme No 74C, Indore, Madhya Pradesh 452010 Estancia ProWorking space",
-    mapQuery:
-      "Estancia ProWorking Space, Scheme No 74C, Indore, Madhya Pradesh 452010",
+      "Reliance Hamsafar Building, Mithila Nagar, Banjara Hills, Hyderabad, Telangana 500034",
   },
   {
     name: "Mumbai",
